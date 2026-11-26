@@ -1,12 +1,12 @@
 # REVIEW — draft without voice, with photo placeholders (26 Nov 2026)
 
 ## State
-- Photos in (source/, originals in source/originals/): img1 IMG_7434, img2 IMG_7435, img4 IMG_7437,
-  img5 = top panel of the IMG_7439 collage, img7 IMG_5965, img8 IMG_7441.
-  Still placeholders: img3 (Thiaw with his players) and img6 (Díaz's penalty saved by Mendy).
-- img1 (470 px), img5 (495 px) and img2 (770 px) are small web copies: upscaled with Lanczos + light
-  sharpening, still soft. Because img1 is too small for a half-screen, s1 became two rounded cards over
-  the blurred copies (same style as the other scenes) instead of full-bleed halves.
+- All 8 slots hold the user's photos (source/, originals in source/originals/):
+  img1 IMG_7434 (Wydad) · img2 IMG_7435 (Espérance) · img3 IMG_7437 (TV frame of the walk-off, the user's
+  "Img 3") · img4 bottom panel of the IMG_7438 collage (Mané) · img5 top panel of the IMG_7439 collage (Mané)
+  · img6 the penalty (Díaz / Mendy; the user labelled it "Img 5") · img7 IMG_5965 (CAS) · img8 IMG_7441.
+- img1 (470 px), img4 (399 px), img5 (495 px) and img2 (770 px) are small web copies: upscaled with Lanczos +
+  light sharpening, still soft. Because img1 is too small for a half-screen, s1 is two rounded cards.
 - No voice yet: captions and beats run on ESTIMATED word times. Voice → `assets/voice/`, align the words
   (→ `assets/voice/words.json`), `python3 tools/build.py`, re-render.
 
