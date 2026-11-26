@@ -11,8 +11,8 @@
   (→ `assets/voice/words.json`), `python3 tools/build.py`, re-render.
 
 ## Creative calls
-- Hook: a full-bleed split screen (img1 over img3) instead of two small cards, with a red and a green
-  rule. Frame 0 already shows both photos, both labels and «جوج نهائيات.» (the thumbnail).
+- Hook: split screen as two rounded cards (img1 over img3) on their blurred copies, red and green
+  labels on the cards. Frame 0 already shows both photos, both labels and «جوج نهائيات.» (the thumbnail).
 - Every on-screen beat lands on the word that says it (script.json anchors). In s4 this means the photo
   changes follow the voice (≈ 7 s on img3, then ≈ 1.5–3 s per photo) rather than a strict 4 s cadence.
 - s6: rows arrive on «واش», «والحكم», «السنغال», «والحكم» (2nd); rows 3–4 are not spoken, so they arrive
