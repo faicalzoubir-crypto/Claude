@@ -1,0 +1,51 @@
+<template>
+  <style>
+    /*@shared*/
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; font-family: "Tajawal", sans-serif; direction: rtl; color: #FFFFFF; overflow: hidden; }
+    .bgph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.50) 0%, rgba(9,14,28,0.30) 38%, rgba(9,14,28,0.82) 58%, rgba(9,14,28,0.95) 100%); }
+    .label { position: absolute; top: 262px; right: 90px; height: 60px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 32px; line-height: 64px; color: #FFFFFF; white-space: nowrap; }
+    .red { background: #E24848; }
+    .green { background: #26B070; }
+    .card { position: absolute; left: 90px; width: 900px; border-radius: 28px; overflow: hidden; background: #1A2440; box-shadow: 0 26px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .kb { position: absolute; inset: 0; }
+    .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+    .ln { position: absolute; left: 90px; right: 90px; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .stamp-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 16px; padding: 4px 36px 12px; font-weight: 900; font-size: 68px; line-height: 1.2; background: rgba(9,14,28,0.55); }
+    /*@/shared*/
+    #s8-dim { position: absolute; inset: 0; background: rgba(9,14,28,0.45); }
+    #s8-pill-row { position: absolute; left: 0; right: 0; top: 410px; text-align: center; }
+    #s8-pill { display: inline-block; padding: 8px 42px 14px; border-radius: 999px; background: #ECB840; color: #090E1C; font-size: 44px; font-weight: 900; line-height: 1.3; }
+    #s8-l1 { top: 548px; font-size: 52px; font-weight: 700; color: #E3E8F1; }
+    #s8-q { position: absolute; left: 90px; right: 90px; top: 680px; text-align: center; font-size: 98px; font-weight: 900; line-height: 1.22; color: #ECB840; }
+    #s8-cta { top: 960px; font-size: 48px; font-weight: 700; color: #C3CAD8; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <img id="s8-bg" class="bgph" src="assets/images/img7-bg.jpg" alt="" />
+    <div id="s8-dim"></div>
+    <div id="s8-pill-row"><span id="s8-pill">الملف مازال ماتسدش</span></div>
+    <div id="s8-l1" class="ln">الجامعة أعلنات أنها غادي تطعن</div>
+    <div id="s8-q">واش الطاس كانت<br />عادلة فالجوج؟</div>
+    <div id="s8-cta" class="ln">كتب رأيك فالتعاليق</div>
+  </div>
+  <script>
+    (function () {
+      const A = window.CUES.a.s8, D = window.CUES.scenes.s8.dur;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s8-bg", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1.0, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s8-pill", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0.25);
+      tl.fromTo("#s8-l1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, Math.max(0.6, A.fed + 0.3));
+      tl.fromTo("#s8-q", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, A.you - 0.1);
+      tl.fromTo("#s8-cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, A.q + 0.4);
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,4 @@
+# render work and snapshots (regenerated)
+renders/
+.hyperframes/
+node_modules/

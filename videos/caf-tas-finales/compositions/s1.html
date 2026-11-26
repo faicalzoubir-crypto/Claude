@@ -1,0 +1,64 @@
+<template>
+  <style>
+    /*@shared*/
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; font-family: "Tajawal", sans-serif; direction: rtl; color: #FFFFFF; overflow: hidden; }
+    .bgph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.50) 0%, rgba(9,14,28,0.30) 38%, rgba(9,14,28,0.82) 58%, rgba(9,14,28,0.95) 100%); }
+    .label { position: absolute; top: 262px; right: 90px; height: 60px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 32px; line-height: 64px; color: #FFFFFF; white-space: nowrap; }
+    .red { background: #E24848; }
+    .green { background: #26B070; }
+    .card { position: absolute; left: 90px; width: 900px; border-radius: 28px; overflow: hidden; background: #1A2440; box-shadow: 0 26px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .kb { position: absolute; inset: 0; }
+    .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+    .ln { position: absolute; left: 90px; right: 90px; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .stamp-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 16px; padding: 4px 36px 12px; font-weight: 900; font-size: 68px; line-height: 1.2; background: rgba(9,14,28,0.55); }
+    /*@/shared*/
+    #s1-top { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden; }
+    #s1-bot { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; overflow: hidden; }
+    #s1-top .kb img, #s1-bot .kb img { object-fit: cover; }
+    #s1-top-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.35) 0%, rgba(9,14,28,0.10) 30%, rgba(13,20,38,0.75) 74%, #0D1426 100%); }
+    #s1-bot-fade { position: absolute; inset: 0; background: linear-gradient(180deg, #0D1426 0%, rgba(13,20,38,0.55) 24%, rgba(9,14,28,0.25) 48%, rgba(9,14,28,0.85) 82%, #090E1C 100%); }
+    #s1-redline { position: absolute; left: 0; right: 0; top: 742px; height: 6px; background: #E24848; transform-origin: 100% 50%; }
+    #s1-greenline { position: absolute; left: 0; right: 0; top: 1150px; height: 6px; background: #26B070; transform-origin: 100% 50%; }
+    #s1-lab-a { top: 270px; }
+    #s1-lab-b { top: 1190px; }
+    #s1-l1a { top: 778px; font-size: 56px; font-weight: 900; }
+    #s1-l1b { top: 846px; font-size: 56px; font-weight: 900; }
+    #s1-gold { top: 918px; font-size: 128px; font-weight: 900; color: #ECB840; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="s1-top" data-layout-allow-overflow><div class="kb" id="s1-kb-a"><img src="assets/images/img1.jpg" alt="" /></div><div id="s1-top-fade"></div></div>
+    <div id="s1-bot" data-layout-allow-overflow><div class="kb" id="s1-kb-b"><img src="assets/images/img3.jpg" alt="" /></div><div id="s1-bot-fade"></div></div>
+    <div id="s1-redline"></div>
+    <div id="s1-greenline"></div>
+    <div id="s1-lab-a" class="label red">رادس 2019</div>
+    <div id="s1-lab-b" class="label green">الرباط 2026</div>
+    <div id="s1-l1a" class="ln">جوج نهائيات.</div>
+    <div id="s1-l1b" class="ln">جوج خرجات من التيران.</div>
+    <div id="s1-gold" class="ln">ونتيجة معاكسة</div>
+  </div>
+  <script>
+    (function () {
+      const A = window.CUES.a.s1, D = window.CUES.scenes.s1.dur;
+      const tl = gsap.timeline({ paused: true });
+      // frame 0 is the thumbnail: both photos, both labels and the first words are already there
+      tl.fromTo("#s1-kb-a", { scale: 1.04, x: 0 }, { scale: 1.12, x: -18, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s1-kb-b", { scale: 1.12, x: 0 }, { scale: 1.04, x: 18, duration: D, ease: "none" }, 0);
+      tl.fromTo(["#s1-redline", "#s1-greenline"], { scaleX: 0.25 }, { scaleX: 1, duration: 1.2, ease: "expo.out" }, 0);
+      tl.fromTo("#s1-l1b", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, A.out - 0.05);
+      tl.fromTo("#s1-gold", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, A.opp - 0.12);
+      // leave: one blur-out, the ground stays
+      tl.to(["#s1-l1a", "#s1-l1b", "#s1-gold", "#s1-lab-a", "#s1-lab-b"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, D - 0.3);
+      tl.to(["#s1-top", "#s1-bot", "#s1-redline", "#s1-greenline"], { opacity: 0, duration: 0.3, ease: "power2.in" }, D - 0.32);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

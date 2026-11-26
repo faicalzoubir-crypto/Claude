@@ -1,0 +1,87 @@
+<template>
+  <style>
+    /*@shared*/
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; font-family: "Tajawal", sans-serif; direction: rtl; color: #FFFFFF; overflow: hidden; }
+    .bgph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.50) 0%, rgba(9,14,28,0.30) 38%, rgba(9,14,28,0.82) 58%, rgba(9,14,28,0.95) 100%); }
+    .label { position: absolute; top: 262px; right: 90px; height: 60px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 32px; line-height: 64px; color: #FFFFFF; white-space: nowrap; }
+    .red { background: #E24848; }
+    .green { background: #26B070; }
+    .card { position: absolute; left: 90px; width: 900px; border-radius: 28px; overflow: hidden; background: #1A2440; box-shadow: 0 26px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .kb { position: absolute; inset: 0; }
+    .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+    .ln { position: absolute; left: 90px; right: 90px; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .stamp-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 16px; padding: 4px 36px 12px; font-weight: 900; font-size: 68px; line-height: 1.2; background: rgba(9,14,28,0.55); }
+    /*@/shared*/
+    #s5-card { top: 340px; height: 420px; }
+    #s5-stamp-row { top: 490px; }
+    #s5-stamp { color: #ECB840; font-size: 76px; }
+    .s5-row { position: absolute; left: 90px; right: 90px; height: 128px; }
+    .s5-dot { position: absolute; right: 62px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: #26B070; box-shadow: 0 0 0 7px rgba(38,176,112,0.2); }
+    .s5-date { position: absolute; right: 124px; top: 0; font-size: 32px; font-weight: 700; color: #9AA6BC; white-space: nowrap; }
+    .s5-txt { position: absolute; right: 124px; top: 44px; font-size: 46px; font-weight: 900; color: #FFFFFF; white-space: nowrap; }
+    #s5-r1 { top: 812px; } #s5-r2 { top: 958px; } #s5-r3 { top: 1104px; }
+    #s5-r3 .s5-dot { background: #ECB840; box-shadow: 0 0 0 7px rgba(236,184,64,0.22); }
+    #s5-r3 .s5-date, #s5-r3 .s5-txt { color: #ECB840; }
+    .s5-seg { position: absolute; right: 165px; width: 4px; height: 146px; background: rgba(38,176,112,0.6); transform-origin: 50% 0%; }
+    #s5-g1 { top: 839px; } #s5-g2 { top: 985px; }
+    #s5-src { top: 1262px; font-size: 28px; font-weight: 500; color: #8893A8; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <img id="s5-bg7" class="bgph" src="assets/images/img7-bg.jpg" alt="" />
+    <img id="s5-bg8" class="bgph" src="assets/images/img8-bg.jpg" alt="" />
+    <div class="veil"></div>
+    <div id="s5-card" class="card" data-layout-allow-overflow>
+      <div class="kb" id="s5-kb7"><img src="assets/images/img7.jpg" alt="" /></div>
+      <div class="kb" id="s5-kb8"><img src="assets/images/img8.jpg" alt="" /></div>
+      <div class="strip green"></div>
+    </div>
+    <div id="s5-stamp-row" class="stamp-row" data-layout-allow-overlap><span id="s5-stamp" class="stamp">السنغال بطلة</span></div>
+    <div id="s5-label" class="label green">من بعد: 10 شهور بين الكاف والطاس</div>
+    <div id="s5-g1" class="s5-seg"></div>
+    <div id="s5-g2" class="s5-seg"></div>
+    <div id="s5-r1" class="s5-row"><div class="s5-dot"></div><div class="s5-date">آخر يناير 2026</div><div class="s5-txt">لجنة الانضباط: النتيجة كتبقى</div></div>
+    <div id="s5-r2" class="s5-row"><div class="s5-dot"></div><div class="s5-date">17 مارس 2026</div><div class="s5-txt">لجنة الاستئناف: 3 – 0 للمغرب</div></div>
+    <div id="s5-r3" class="s5-row"><div class="s5-dot"></div><div class="s5-date">24 نونبر 2026</div><div class="s5-txt">الطاس بالإجماع: السنغال بطلة</div></div>
+    <div id="s5-src" class="ln">المصدر: بلاغ الكاف، 24 نونبر 2026</div>
+  </div>
+  <script>
+    (function () {
+      const A = window.CUES.a.s5, D = window.CUES.scenes.s5.dur;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s5-bg7", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo("#s5-card", { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#s5-label", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.15);
+
+      // CAS sign until the verdict, then Senegal with the trophy (0:55)
+      const swap = A.back - 0.1;
+      tl.fromTo("#s5-kb7", { scale: 1.02 }, { scale: 1.1, duration: swap + 0.3, ease: "none" }, 0);
+      tl.fromTo("#s5-kb8", { opacity: 0, filter: "blur(12px)", scale: 1.03 }, { opacity: 1, filter: "blur(0px)", scale: 1.05, duration: 0.3, ease: "power2.out" }, swap);
+      tl.to("#s5-kb8", { scale: 1.1, duration: D - swap - 0.3, ease: "none" }, swap + 0.3);
+      tl.fromTo("#s5-bg8", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, swap);
+      tl.fromTo("#s5-stamp", { opacity: 0, scale: 1.75, rotation: -7 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.22, ease: "power4.in" }, swap + 0.45);
+
+      const row = (n, t) => {
+        tl.fromTo(`#s5-r${n} .s5-dot`, { scale: 0 }, { scale: 1, duration: 0.4, ease: "expo.out" }, t);
+        tl.fromTo([`#s5-r${n} .s5-date`, `#s5-r${n} .s5-txt`], { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out", stagger: 0.08 }, t + 0.06);
+      };
+      const seg = (n, t) => tl.fromTo(`#s5-g${n}`, { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, t);
+      row(1, Math.max(0.35, A.r1 - 0.08));
+      seg(1, A.r2 - 0.45); row(2, A.r2 - 0.08);
+      seg(2, A.r3 - 0.45); row(3, A.r3 - 0.08);
+      tl.fromTo("#s5-src", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, A.r3 + 0.5);
+
+      tl.to(["#s5-r1", "#s5-r2", "#s5-r3", ".s5-seg", "#s5-src", "#s5-label", "#s5-stamp"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, D - 0.28);
+      tl.to(["#s5-card", "#s5-bg7", "#s5-bg8"], { opacity: 0, duration: 0.28, ease: "power2.in" }, D - 0.3);
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>

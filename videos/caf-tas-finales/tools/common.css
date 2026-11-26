@@ -1,0 +1,13 @@
+    #root { position: absolute; inset: 0; font-family: "Tajawal", sans-serif; direction: rtl; color: #FFFFFF; overflow: hidden; }
+    .bgph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.50) 0%, rgba(9,14,28,0.30) 38%, rgba(9,14,28,0.82) 58%, rgba(9,14,28,0.95) 100%); }
+    .label { position: absolute; top: 262px; right: 90px; height: 60px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 32px; line-height: 64px; color: #FFFFFF; white-space: nowrap; }
+    .red { background: #E24848; }
+    .green { background: #26B070; }
+    .card { position: absolute; left: 90px; width: 900px; border-radius: 28px; overflow: hidden; background: #1A2440; box-shadow: 0 26px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .kb { position: absolute; inset: 0; }
+    .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+    .ln { position: absolute; left: 90px; right: 90px; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .stamp-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 16px; padding: 4px 36px 12px; font-weight: 900; font-size: 68px; line-height: 1.2; background: rgba(9,14,28,0.55); }

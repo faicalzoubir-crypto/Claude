@@ -1,0 +1,67 @@
+<template>
+  <style>
+    /*@shared*/
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; font-family: "Tajawal", sans-serif; direction: rtl; color: #FFFFFF; overflow: hidden; }
+    .bgph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.50) 0%, rgba(9,14,28,0.30) 38%, rgba(9,14,28,0.82) 58%, rgba(9,14,28,0.95) 100%); }
+    .label { position: absolute; top: 262px; right: 90px; height: 60px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 32px; line-height: 64px; color: #FFFFFF; white-space: nowrap; }
+    .red { background: #E24848; }
+    .green { background: #26B070; }
+    .card { position: absolute; left: 90px; width: 900px; border-radius: 28px; overflow: hidden; background: #1A2440; box-shadow: 0 26px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .kb { position: absolute; inset: 0; }
+    .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+    .ln { position: absolute; left: 90px; right: 90px; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .stamp-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 16px; padding: 4px 36px 12px; font-weight: 900; font-size: 68px; line-height: 1.2; background: rgba(9,14,28,0.55); }
+    /*@/shared*/
+    #s6-title { top: 300px; font-size: 68px; font-weight: 900; }
+    .s6-head { position: absolute; top: 432px; width: 300px; text-align: center; font-size: 42px; font-weight: 900; white-space: nowrap; padding-bottom: 12px; }
+    .s6-head i { position: absolute; left: 40px; right: 40px; bottom: 0; height: 6px; border-radius: 3px; }
+    #s6-h19 { left: 378px; color: #E24848; } #s6-h19 i { background: #E24848; }
+    #s6-h26 { left: 74px; color: #26B070; } #s6-h26 i { background: #26B070; }
+    .s6-row { position: absolute; left: 70px; width: 860px; height: 150px; border-radius: 20px; background: rgba(255,255,255,0.045); border: 2px solid rgba(255,255,255,0.08); }
+    #s6-r1 { top: 530px; border: 4px solid #ECB840; background: rgba(236,184,64,0.08); }
+    #s6-r2 { top: 696px; } #s6-r3 { top: 862px; } #s6-r4 { top: 1028px; }
+    .s6-k { position: absolute; right: 18px; top: 0; height: 100%; width: 226px; display: flex; align-items: center; justify-content: flex-start; font-size: 42px; font-weight: 700; color: #E3E8F1; white-space: nowrap; }
+    #s6-r1 .s6-k { color: #ECB840; font-weight: 900; }
+    .s6-v { position: absolute; top: 0; height: 100%; width: 300px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 40px; font-weight: 900; line-height: 1.12; white-space: normal; padding: 0 10px; }
+    .s6-v19 { left: 306px; color: #E24848; }
+    .s6-v26 { left: 2px; color: #26B070; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-title" class="ln">الفرق كامل فسؤال واحد</div>
+    <div id="s6-h19" class="s6-head">رادس 2019<i></i></div>
+    <div id="s6-h26" class="s6-head">الرباط 2026<i></i></div>
+    <div id="s6-r1" class="s6-row"><div class="s6-k">رجعو يلعبو؟</div><div class="s6-v s6-v19">لا</div><div class="s6-v s6-v26">نعم</div></div>
+    <div id="s6-r2" class="s6-row"><div class="s6-k">الحكم</div><div class="s6-v s6-v19">صفّر النهاية</div><div class="s6-v s6-v26">كمّل الماتش</div></div>
+    <div id="s6-r3" class="s6-row"><div class="s6-k">الطاس</div><div class="s6-v s6-v19">انسحاب ثابت</div><div class="s6-v s6-v26">ماكاينش انسحاب</div></div>
+    <div id="s6-r4" class="s6-row"><div class="s6-k">البطل</div><div class="s6-v s6-v19">الترجي</div><div class="s6-v s6-v26">السنغال</div></div>
+  </div>
+  <script>
+    (function () {
+      const A = window.CUES.a.s6, D = window.CUES.scenes.s6.dur;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s6-title", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.2);
+      tl.fromTo(["#s6-h19", "#s6-h26"], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.12 }, 0.75);
+      tl.fromTo(".s6-head i", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut", stagger: 0.12 }, 0.95);
+      // rows slide in from the reading side (right), one by one, on the voice
+      const row = (n, t) => {
+        tl.fromTo(`#s6-r${n}`, { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, t);
+        tl.fromTo(`#s6-r${n} .s6-v`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out", stagger: 0.25 }, t + 0.3);
+      };
+      row(1, A.q - 0.1);
+      row(2, A.ref1 - 0.1);
+      row(3, A.sen - 0.1);
+      row(4, A.ref2 - 0.1);
+      tl.to(["#s6-title", ".s6-head", ".s6-row"], { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power2.in" }, D - 0.3);
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

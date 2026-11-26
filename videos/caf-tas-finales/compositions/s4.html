@@ -1,0 +1,107 @@
+<template>
+  <style>
+    /*@shared*/
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; font-family: "Tajawal", sans-serif; direction: rtl; color: #FFFFFF; overflow: hidden; }
+    .bgph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.50) 0%, rgba(9,14,28,0.30) 38%, rgba(9,14,28,0.82) 58%, rgba(9,14,28,0.95) 100%); }
+    .label { position: absolute; top: 262px; right: 90px; height: 60px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 32px; line-height: 64px; color: #FFFFFF; white-space: nowrap; }
+    .red { background: #E24848; }
+    .green { background: #26B070; }
+    .card { position: absolute; left: 90px; width: 900px; border-radius: 28px; overflow: hidden; background: #1A2440; box-shadow: 0 26px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .kb { position: absolute; inset: 0; }
+    .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+    .ln { position: absolute; left: 90px; right: 90px; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .stamp-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 16px; padding: 4px 36px 12px; font-weight: 900; font-size: 68px; line-height: 1.2; background: rgba(9,14,28,0.55); }
+    /*@/shared*/
+    #s4-card { top: 340px; height: 540px; }
+    #s4-a1 { top: 932px; font-size: 68px; font-weight: 900; }
+    #s4-a2 { top: 1042px; font-size: 46px; font-weight: 700; color: #E3E8F1; }
+    #s4-a3 { top: 1112px; font-size: 56px; font-weight: 900; color: #26B070; }
+    #s4-b1 { top: 935px; font-size: 112px; font-weight: 900; }
+    #s4-b2 { top: 1082px; font-size: 52px; font-weight: 700; color: #E3E8F1; }
+    #s4-c1 { top: 955px; font-size: 70px; font-weight: 900; }
+    #s4-c2 { top: 1060px; font-size: 54px; font-weight: 700; color: #26B070; }
+    #s4-d1 { top: 925px; font-size: 62px; font-weight: 900; }
+    #s4-d2 { top: 1022px; font-size: 48px; font-weight: 700; color: #E3E8F1; }
+    #s4-stamp-row { top: 1110px; }
+    #s4-stamp { color: #26B070; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <img id="s4-bg3" class="bgph" src="assets/images/img3-bg.jpg" alt="" />
+    <img id="s4-bg4" class="bgph" src="assets/images/img4-bg.jpg" alt="" />
+    <img id="s4-bg5" class="bgph" src="assets/images/img5-bg.jpg" alt="" />
+    <img id="s4-bg6" class="bgph" src="assets/images/img6-bg.jpg" alt="" />
+    <div class="veil"></div>
+    <div id="s4-card" class="card" data-layout-allow-overflow>
+      <div class="kb" id="s4-kb3"><img src="assets/images/img3.jpg" alt="" /></div>
+      <div class="kb" id="s4-kb4"><img src="assets/images/img4.jpg" alt="" /></div>
+      <div class="kb" id="s4-kb5"><img src="assets/images/img5.jpg" alt="" /></div>
+      <div class="kb" id="s4-kb6"><img src="assets/images/img6.jpg" alt="" /></div>
+      <div class="strip green"></div>
+    </div>
+    <div id="s4-label" class="label green">الرباط · 18 يناير 2026 · نهائي الكان</div>
+    <div id="s4-a1" class="ln">المغرب 0 – 0 السنغال</div>
+    <div id="s4-a2" class="ln">آخر دقيقة: بلانتي للمغرب بالفار</div>
+    <div id="s4-a3" class="ln">ثياو كيخرّج اللاعبين</div>
+    <div id="s4-b1" class="ln">حوالي ربع ساعة</div>
+    <div id="s4-b2" class="ln">ديال التوقف</div>
+    <div id="s4-c1" class="ln">ماني كيرجّع صحابو</div>
+    <div id="s4-c2" class="ln">والماتش كيكمل</div>
+    <div id="s4-d1" class="ln">دياز كيضيّع البلانتي</div>
+    <div id="s4-d2" class="ln">وفالإضافي، باب غي كيسجل</div>
+    <div id="s4-stamp-row" class="stamp-row"><span id="s4-stamp" class="stamp">السنغال 1 – 0</span></div>
+  </div>
+  <script>
+    (function () {
+      const A = window.CUES.a.s4, D = window.CUES.scenes.s4.dur;
+      const tl = gsap.timeline({ paused: true });
+      const up = (sel, t, dy) => tl.fromTo(sel, { opacity: 0, y: dy || 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, t);
+
+      tl.fromTo("#s4-card", { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#s4-label", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.15);
+      tl.fromTo("#s4-bg3", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+
+      // photos change with the story: 3 (walk-off) -> 4 (TV frame) -> 5 (Mane) -> 6 (penalty)
+      const cuts = [0, A.quarter - 0.12, A.mane - 0.12, A.diaz - 0.12, D];
+      [3, 4, 5, 6].forEach((n, i) => {
+        const t0 = cuts[i], t1 = cuts[i + 1];
+        tl.fromTo(`#s4-kb${n}`, { scale: 1.03 }, { scale: 1.1, duration: t1 - t0 + 0.3, ease: "none" }, t0);
+        if (i > 0) {
+          tl.fromTo(`#s4-kb${n}`, { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power2.out" }, t0);
+          tl.fromTo(`#s4-bg${n}`, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, t0);
+        }
+      });
+
+      up("#s4-a1", Math.max(0.3, A.date - 0.05));
+      up("#s4-a2", A.pen - 0.05);
+      up("#s4-a3", A.thiaw - 0.05);
+      out(["#s4-a1", "#s4-a2", "#s4-a3"], cuts[1] - 0.2);
+
+      tl.fromTo("#s4-b1", { opacity: 0, scale: 0.86, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, cuts[1]);
+      up("#s4-b2", cuts[1] + 0.18, 22);
+      out(["#s4-b1", "#s4-b2"], cuts[2] - 0.2);
+
+      up("#s4-c1", cuts[2]);
+      up("#s4-c2", cuts[2] + 0.35);
+      out(["#s4-c1", "#s4-c2"], cuts[3] - 0.2);
+
+      up("#s4-d1", cuts[3]);
+      up("#s4-d2", Math.min(A.sen - 0.5, cuts[3] + 0.6));
+      tl.fromTo("#s4-stamp", { opacity: 0, scale: 1.75, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.22, ease: "power4.in" }, A.sen - 0.1);
+      tl.fromTo("#s4-card", { x: 0 }, { x: 8, duration: 0.05, ease: "none", yoyo: true, repeat: 3 }, A.sen + 0.12);
+
+      out(["#s4-d1", "#s4-d2", "#s4-stamp", "#s4-label"], D - 0.28);
+      tl.to(["#s4-card", "#s4-bg3", "#s4-bg4", "#s4-bg5", "#s4-bg6"], { opacity: 0, duration: 0.28, ease: "power2.in" }, D - 0.3);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>
