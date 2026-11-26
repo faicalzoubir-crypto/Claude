@@ -11,10 +11,14 @@ Writes:
   cues.js                     window.CUES: scene windows, anchor times (scene-local seconds)
   compositions/captions.html  one caption group per 2-4 words, gold key words, RTL
   index.html                  root: background, 8 scene hosts, captions, progress bar, voice
+
+  python3 tools/build.py --no-captions   same film without the burned-in captions (run again without
+                                         the flag to put them back)
 """
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +27,7 @@ words_path = ROOT / "assets/voice/words.json"
 voice_path = next((p for p in sorted((ROOT / "assets/voice").glob("voice.*")) if p.suffix in (".wav", ".m4a", ".mp3")), None) if (ROOT / "assets/voice").exists() else None
 aligned = json.loads(words_path.read_text()) if words_path.exists() else None
 
+NO_CAPTIONS = "--no-captions" in sys.argv
 PUNCT = "،.؟:!؛,"
 DUR = script["duration"]
 
@@ -170,6 +175,10 @@ voice = (
     f'      <audio id="voice" class="clip" src="assets/voice/{voice_path.name}" data-start="0" data-duration="{DUR}" data-volume="1" data-track-index="10"></audio>'
     if voice_path else "      <!-- voice: assets/voice/voice.wav once the user's recording is aligned (tools/build.py adds it) -->"
 )
+captions_host = "      <!-- captions left out (tools/build.py --no-captions) -->" if NO_CAPTIONS else (
+    '      <div id="captions" class="scene" data-composition-id="captions" data-composition-src="compositions/captions.html"\n'
+    f'        data-start="0" data-duration="{DUR}" data-track-index="2" data-track-kind="captions" style="z-index: 5"></div>'
+)
 (ROOT / "index.html").write_text(f"""<!doctype html>
 <html lang="ar">
   <head>
@@ -189,8 +198,7 @@ voice = (
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
       <div id="ground"></div>
 {chr(10).join(hosts)}
-      <div id="captions" class="scene" data-composition-id="captions" data-composition-src="compositions/captions.html"
-        data-start="0" data-duration="{DUR}" data-track-index="2" data-track-kind="captions" style="z-index: 5"></div>
+{captions_host}
       <div id="progress" class="scene" data-composition-id="progress" data-composition-src="compositions/progress.html"
         data-start="0" data-duration="{DUR}" data-track-index="3" data-track-kind="graphics" style="z-index: 6"></div>
 {voice}
@@ -204,6 +212,6 @@ voice = (
 """)
 
 src = "aligned recording" if aligned else "ESTIMATE"
-print(f"timing: {src}; {len(groups)} caption groups; voice clip: {voice_path.name if voice_path else 'none'}")
+print(f"timing: {src}; {len(groups)} caption groups{' (NOT mounted)' if NO_CAPTIONS else ''}; voice clip: {voice_path.name if voice_path else 'none'}")
 for sid, a in anchors_out.items():
     print(sid, {k: round(scenes_out[sid]['start'] + v, 2) for k, v in a.items()})
