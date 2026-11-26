@@ -72,8 +72,12 @@ for n in range(1, 9):
     src = find_source(n)
     if src:
         im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        w0 = im.width
+        if im.width < 1400:  # small web photo: Lanczos up to 1400 px wide + light sharpening (the browser would upscale bilinear)
+            im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS)
+            im = im.filter(ImageFilter.UnsharpMask(radius=2.2, percent=55, threshold=2))
         im.thumbnail((1800, 1800), Image.LANCZOS)
-        kind = f"photo {src.name}"
+        kind = f"photo {src.name}" + (f" (upscaled from {w0} px: soft)" if w0 < 900 else "")
     else:
         im = placeholder(n)
         kind = "PLACEHOLDER"
