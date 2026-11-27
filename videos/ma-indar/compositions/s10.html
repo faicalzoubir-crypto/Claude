@@ -1,0 +1,102 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s10-pw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(1.22); transform-origin: 640px 150px; }
+    #s10-ph { left: 490px; top: 150px; height: 620px; }
+    #s10-ph .scr .on { opacity: 1; background: #FAF9F5; }
+    .s10-hd { position: absolute; left: 22px; right: 22px; top: 64px; direction: ltr; font-family: "Inter", sans-serif; }
+    .s10-hd .bk { display: flex; align-items: center; gap: 8px; }
+    .s10-hd .bk svg { width: 22px; height: 22px; }
+    .s10-hd h3 { margin-top: 14px; font-weight: 700; font-size: 25px; line-height: 1.15; }
+    .s10-list { position: absolute; left: 16px; right: 16px; top: 168px; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 18px; direction: ltr; }
+    .s10-row { display: flex; align-items: center; gap: 12px; height: 74px; padding: 0 16px; border-top: 1.5px solid var(--line); position: relative; }
+    .s10-row:first-child { border-top: 0; }
+    .s10-row .sk { flex: 1; height: 10px; border-radius: 5px; background: #E7E3D9; }
+    .s10-row .lb { flex: 1; font-family: "Inter", sans-serif; font-weight: 700; font-size: 24px; }
+    .s10-row .ic { width: 30px; height: 30px; flex: none; }
+    .tg { position: relative; width: 62px; height: 36px; border-radius: 18px; background: #D9D5CA; flex: none; }
+    .tg i { position: absolute; left: 3px; top: 3px; width: 30px; height: 30px; border-radius: 50%; background: #FFF; }
+    .tg.on { background: var(--ink); }
+    .tg.on i { left: 29px; }
+    #s10-tg b { position: absolute; inset: 0; border-radius: 18px; background: var(--clay); opacity: 0; }
+    #s10-hl { position: absolute; inset: 0; background: var(--clay-soft); opacity: 0; border-radius: 0; }
+    #s10-tap { position: absolute; width: 38px; height: 38px; border-radius: 50%; background: rgba(20, 20, 19, 0.28); opacity: 0; right: 28px; top: 18px; }
+    #s10-txt { position: absolute; right: 200px; top: 300px; width: 760px; text-align: right; }
+    #s10-path { display: flex; align-items: center; justify-content: flex-start; gap: 18px; font-weight: 700; font-size: 50px; flex-wrap: wrap; }
+    #s10-path .arw { color: var(--faint); font-weight: 400; }
+    #s10-path .k { color: var(--clay-text); }
+    #s10-share { position: absolute; right: 200px; top: 300px; width: 760px; display: flex; align-items: center; gap: 34px; opacity: 0; }
+    #s10-share .ic { width: 150px; height: 150px; border-radius: 36px; background: var(--clay); display: grid; place-items: center; flex: none; }
+    #s10-share .ic svg { width: 84px; height: 84px; }
+    #s10-share .t { font-weight: 700; font-size: 60px; line-height: 1.2; }
+    #s10-share .t span { display: block; font-size: 40px; color: var(--muted); font-weight: 600; margin-top: 8px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div class="mi" id="s10-mi">
+      <div class="eyebrow" id="s10-eb">نصيحة</div>
+      <div id="s10-pin" style="position: absolute; inset: 0">
+      <div id="s10-pw">
+        <div class="phone" id="s10-ph">
+          <div class="scr">
+            <div class="on"></div>
+            <div class="notch"></div>
+            <div class="s10-hd">
+              <div class="bk"><svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#141413" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+              <h3>Paramètres réseau</h3>
+            </div>
+            <div class="s10-list">
+              <div class="s10-row"><div class="sk" style="max-width: 120px"></div><div style="flex: 1"></div><div class="tg on"><i></i></div></div>
+              <div class="s10-row" id="s10-row"><div id="s10-hl"></div>
+                <svg class="ic" viewBox="0 0 24 24" style="position: relative"><circle cx="12" cy="12" r="9" fill="none" stroke="#141413" stroke-width="1.9" /><path d="M3 12 H21 M12 3 C 8 7 8 17 12 21 M12 3 C 16 7 16 17 12 21" fill="none" stroke="#141413" stroke-width="1.6" /></svg>
+                <div class="lb" style="position: relative">Itinérance</div>
+                <div class="tg" id="s10-tg"><b></b><i id="s10-knob"></i></div>
+                <div id="s10-tap"></div>
+              </div>
+              <div class="s10-row"><div class="sk" style="max-width: 150px"></div><div style="flex: 1"></div><svg class="ic" viewBox="0 0 24 24" style="width: 20px"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#A8A59B" stroke-width="2.4" stroke-linecap="round" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div id="s10-txt">
+        <div id="s10-path"><span class="p1">إعدادات الشبكة</span><span class="arw">←</span><span class="k p2">الرومينغ</span></div>
+      </div>
+      <div id="s10-share">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.8" fill="#FFF" /><circle cx="6" cy="12" r="2.8" fill="#FFF" /><circle cx="18" cy="18.5" r="2.8" fill="#FFF" /><path d="M8.4 10.7 L15.6 6.8 M8.4 13.3 L15.6 17.2" stroke="#FFF" stroke-width="2" /></svg></div>
+        <div class="t">شارك الفيديو<span>مع العائلة ديالك</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s10";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      tl.fromTo("#s10-eb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
+      tl.fromTo("#s10-pin", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.05);
+      // settings > network > roaming: on
+      tl.fromTo("#s10-path .p1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, at("s10p1", "إعدادات", 2.4) - 0.3);
+      tl.fromTo(["#s10-path .arw", "#s10-path .p2"], { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, stagger: 0.08, ease: "power2.out" }, at("s10p1", "الرومينغ", 2.0) - 0.05);
+      const tTap = at("s10p1", "فعّل", 1.6) - 0.05;
+      tl.fromTo("#s10-hl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, tTap - 0.3);
+      tl.fromTo("#s10-tap", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, tTap);
+      tl.to("#s10-tap", { opacity: 0, duration: 0.25 }, tTap + 0.25);
+      tl.fromTo("#s10-knob", { x: 0 }, { x: 26, duration: 0.28, ease: "power3.inOut" }, tTap + 0.08);
+      tl.fromTo("#s10-tg b", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, tTap + 0.12);
+      // then: share it with your family
+      const tS = P("s10p2").s - 0.1;
+      tl.to("#s10-txt", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, tS - 0.15);
+      tl.fromTo("#s10-share", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, tS);
+      // the scene clears for the person's own end card
+      tl.to("#s10-mi", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, DUR - 0.4);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

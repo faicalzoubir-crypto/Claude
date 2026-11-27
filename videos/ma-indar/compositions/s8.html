@@ -1,0 +1,108 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s8-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s8-pA { left: 300px; top: 300px; height: 560px; }
+    #s8-pA .scr .on { opacity: 1; }
+    .s8-op { position: absolute; top: 236px; font-family: "Inter", sans-serif; direction: ltr; }
+    #s8-opA { left: 300px; width: 300px; justify-content: center; }
+    #s8-opB { left: 1340px; width: 320px; justify-content: center; top: 232px; }
+    .s8-st { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-family: "Inter", sans-serif; direction: ltr; }
+    .s8-st svg { width: 92px; height: 70px; }
+    .s8-st div { margin-top: 14px; font-weight: 700; font-size: 31px; color: var(--ink); }
+    #s8-on { opacity: 0; }
+    .s8-r { display: inline-block; margin-left: 8px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 15px; color: #FFF; background: var(--clay); border-radius: 4px; padding: 0 4px; vertical-align: middle; }
+    #s8-art { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #s8-title { position: absolute; left: 0; right: 0; top: 118px; text-align: center; }
+    #s8-title .h1 { font-size: 72px; }
+    #s8-top { position: absolute; left: 0; right: 0; top: 232px; display: flex; justify-content: center; gap: 22px; }
+    #s8-row { position: absolute; left: 640px; width: 1080px; top: 772px; height: 90px; }
+    #s8-row .chip { position: absolute; top: 0; }
+    #s8-k1 { right: 0; } #s8-k2 { right: 352px; } #s8-k3 { right: 724px; }
+    #s8-row .chip .check { width: 40px; height: 40px; }
+    #s8-row .chip .check svg { width: 24px; height: 24px; }
+    #s8-row .chip.k { padding: 10px 22px 14px; font-size: 32px; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div class="mi" id="s8-mi">
+      <img id="s8-bg" src="assets/village.svg" alt="" />
+      <svg id="s8-art" viewBox="0 0 1920 1080">
+        <path id="s8-link" d="M610 560 C 860 470 1200 380 1478 404" fill="none" stroke="#D97757" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22" opacity="0" />
+        <g id="s8-waves">
+          <path d="M1540 352 a70 70 0 0 1 0 110 M1440 352 a70 70 0 0 0 0 110" fill="none" stroke="#D97757" stroke-width="5" stroke-linecap="round" />
+          <path d="M1570 322 a110 110 0 0 1 0 170 M1410 322 a110 110 0 0 0 0 170" fill="none" stroke="#D97757" stroke-width="5" stroke-linecap="round" opacity="0.6" />
+        </g>
+        <g id="s8-mast">
+          <path class="st" d="M1448 620 L1484 400 M1532 620 L1496 400 M1458 560 L1522 560 M1466 500 L1514 500 M1474 450 L1506 450 M1458 560 L1514 500 L1474 450" stroke-width="6" />
+          <path class="st" d="M1420 620 H1560" stroke-width="6" />
+          <circle cx="1490" cy="392" r="14" class="fc" />
+        </g>
+      </svg>
+      <div class="chip s8-op" id="s8-opB">Opérateur B</div>
+      <div class="chip s8-op" id="s8-opA">Opérateur A</div>
+      <div class="phone" id="s8-pA">
+        <div class="scr">
+          <div class="on"></div>
+          <div class="notch"></div>
+          <div class="sbar">
+            <svg viewBox="0 0 34 20"><rect x="1" y="13" width="5" height="6" rx="1" fill="#C9C5BA" /><rect x="9" y="9" width="5" height="10" rx="1" fill="#C9C5BA" /><rect x="17" y="5" width="5" height="14" rx="1" fill="#C9C5BA" /><rect x="25" y="1" width="5" height="18" rx="1" fill="#C9C5BA" /></svg>
+            <svg viewBox="0 0 34 20"><rect x="4" y="4" width="24" height="12" rx="3" fill="none" stroke="#6B6A64" stroke-width="2" /><rect x="7" y="7" width="14" height="6" rx="1" fill="#6B6A64" /></svg>
+          </div>
+          <div class="s8-st" id="s8-off">
+            <svg viewBox="0 0 46 35"><rect x="2" y="25" width="7" height="8" rx="1.5" fill="#C9C5BA" /><rect x="12" y="19" width="7" height="14" rx="1.5" fill="#C9C5BA" /><rect x="22" y="12" width="7" height="21" rx="1.5" fill="#C9C5BA" /><rect x="32" y="4" width="7" height="29" rx="1.5" fill="#C9C5BA" /><path d="M28 3 L44 19 M44 3 L28 19" stroke="#C8372D" stroke-width="3.6" stroke-linecap="round" /></svg>
+            <div>Pas de service</div>
+          </div>
+          <div class="s8-st" id="s8-on">
+            <svg viewBox="0 0 46 35"><rect x="2" y="25" width="7" height="8" rx="1.5" fill="#141413" /><rect x="12" y="19" width="7" height="14" rx="1.5" fill="#141413" /><rect x="22" y="12" width="7" height="21" rx="1.5" fill="#141413" /><rect x="32" y="4" width="7" height="29" rx="1.5" fill="#141413" /></svg>
+            <div>Itinérance <span class="s8-r" data-layout-ignore>R</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="s8-title"><div class="h1"><span class="word">الرومينغ</span> <span class="word">الوطني</span></div></div>
+      <div id="s8-top">
+        <div class="chip ink" id="s8-d"><span class="lat">16</span> نونبر</div>
+        <div class="chip clay" id="s8-a">أوتوماتيكي</div>
+      </div>
+      <div id="s8-row">
+        <div class="chip k" id="s8-k1"><svg viewBox="0 0 24 24"><path d="M6.5 3.5 L9.5 3.5 L11 8 L9 9.5 C10 12 12 14 14.5 15 L16 13 L20.5 14.5 L20.5 17.5 C20.5 19 19 20.5 17.5 20.5 C10 20 4 14 3.5 6.5 C3.5 5 5 3.5 6.5 3.5 Z" fill="none" stroke="#141413" stroke-width="1.9" stroke-linejoin="round" /></svg>نفس النمرة<span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+        <div class="chip k" id="s8-k2"><svg viewBox="0 0 24 24"><path d="M7 2.5 H15 L19.5 7 V20 C19.5 20.8 18.8 21.5 18 21.5 H7 C6.2 21.5 5.5 20.8 5.5 20 V4 C5.5 3.2 6.2 2.5 7 2.5 Z" fill="none" stroke="#141413" stroke-width="1.9" stroke-linejoin="round" /><rect x="8.5" y="10" width="8" height="8" rx="1.2" fill="#D97757" /></svg>نفس الفورفي<span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+        <div class="chip k" id="s8-k3">بلا زيادة<span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+      </div>
+      <div class="eyebrow" id="s8-eb">الحل</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s8";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      // national roaming: phone A joins operator B's mast
+      tl.fromTo("#s8-title .word", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.1, ease: "power2.out" }, at("s8p1", "الرومينغ", 0.8) - 0.05);
+      const tLink = at("s8p1", "الرومينغ", 0.8) + 0.1;
+      tl.fromTo("#s8-link", { opacity: 0, attr: { "stroke-dashoffset": 0 } }, { opacity: 1, duration: 0.3, ease: "power1.out" }, tLink);
+      // the dashes flow from the mast to the phone for the rest of the scene
+      tl.fromTo("#s8-link", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": 24 * Math.round((DUR - tLink) * 3) }, duration: DUR - tLink, ease: "none", immediateRender: false }, tLink);
+      tl.to("#s8-off", { opacity: 0, duration: 0.18, ease: "power2.in" }, tLink + 0.5);
+      tl.fromTo("#s8-on", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, tLink + 0.62);
+      // the announcement: 16 November, made automatic
+      tl.fromTo("#s8-d", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, at("s8p2", "16", 0.5) - 0.08);
+      tl.fromTo("#s8-a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, at("s8p2", "أوتوماتيكي", 3.5) - 0.08);
+      tl.to(["#s8-d", "#s8-a"], { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, P("s8p3").s - 0.1);
+      // what stays the same
+      [["#s8-k1", "النمرة"], ["#s8-k2", "والفورفي"], ["#s8-k3", "زيادة"]].forEach(([k, w], i) => {
+        const t = at("s8p3", w, 3 + i * 0.8) - 0.1;
+        tl.fromTo(k, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, t);
+        tl.fromTo(k + " .check", { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, t + 0.1);
+      });
+      tl.to("#s8-mi", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, DUR - 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

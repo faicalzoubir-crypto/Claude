@@ -1,0 +1,145 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s4-pw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(1.9); transform-origin: 110px 150px; }
+    #s4-phone { left: 110px; top: 150px; height: 700px; }
+    #s4-phone .scr .on { opacity: 1; }
+    #s4-ntf { top: 70px; }
+    #s4-ntf .row { display: flex; align-items: center; gap: 10px; margin: 0 -8px; padding: 7px 8px; border-radius: 10px; }
+    #s4-ntf .row svg { width: 24px; height: 24px; flex: none; }
+    #s4-ntf .row .bars { margin: 0; flex: 1; }
+    #s4-ntf .hl { position: absolute; inset: 0; border-radius: 10px; background: var(--clay-soft); opacity: 0; }
+    #s4-ntf .row { position: relative; }
+    #s4-ntf .row > *:not(.hl) { position: relative; }
+    .s4-gauge { flex: 1; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #E9C46A, #E07A3F 55%, #C8372D); position: relative; }
+    .s4-gauge b { position: absolute; top: -4px; left: 74%; width: 6px; height: 18px; border-radius: 3px; background: var(--ink); }
+    #s4-waves { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    #s4-silent { position: absolute; right: 200px; top: 330px; width: 700px; }
+    #s4-silent .r { display: flex; align-items: center; gap: 24px; }
+    #s4-silent svg { width: 76px; height: 76px; flex: none; }
+    #s4-silent .sub { margin-top: 18px; margin-right: 100px; font-size: 36px; font-weight: 600; color: var(--muted); }
+    #s4-tiles { position: absolute; right: 200px; top: 250px; width: 700px; height: 560px; }
+    #s4-t1 { right: 60px; top: 0; } #s4-t2 { right: 380px; top: 0; }
+    #s4-t3 { right: 60px; top: 290px; } #s4-t4 { right: 380px; top: 290px; }
+    #s4-free { position: absolute; right: 200px; top: 290px; width: 700px; display: grid; gap: 44px; }
+    #s4-free .r { display: flex; align-items: center; gap: 26px; font-weight: 700; font-size: 62px; line-height: 1; }
+    #s4-free .check { width: 64px; height: 64px; }
+    #s4-free .check svg { width: 38px; height: 38px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div class="mi" id="s4-mi">
+      <div class="eyebrow" id="s4-eb">شنو كيوصلك</div>
+      <svg id="s4-waves" viewBox="0 0 1920 1080">
+        <path id="s4-a1" d="M740 300 a90 90 0 0 1 0 150" fill="none" stroke="#C8372D" stroke-width="7" stroke-linecap="round" opacity="0" />
+        <path id="s4-a2" d="M780 260 a140 140 0 0 1 0 230" fill="none" stroke="#C8372D" stroke-width="7" stroke-linecap="round" opacity="0" />
+        <path id="s4-a3" d="M820 220 a190 190 0 0 1 0 310" fill="none" stroke="#C8372D" stroke-width="7" stroke-linecap="round" opacity="0" />
+      </svg>
+      <div id="s4-pin" style="position: absolute; inset: 0">
+      <div id="s4-pw">
+        <div class="phone" id="s4-phone">
+          <div class="scr">
+            <div class="on"></div>
+            <div class="notch"></div>
+            <div class="sbar">
+              <svg viewBox="0 0 34 20"><rect x="1" y="13" width="5" height="6" rx="1" fill="#6B6A64" /><rect x="9" y="9" width="5" height="10" rx="1" fill="#6B6A64" /><rect x="17" y="5" width="5" height="14" rx="1" fill="#6B6A64" /><rect x="25" y="1" width="5" height="18" rx="1" fill="#6B6A64" /></svg>
+              <svg viewBox="0 0 64 20"><g transform="scale(0.85)"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="#6B6A64" stroke-width="2.2" stroke-linejoin="round" /><path d="M3.5 3.5l17 17" stroke="#6B6A64" stroke-width="2.4" stroke-linecap="round" /></g><rect x="30" y="4" width="28" height="13" rx="3.5" fill="none" stroke="#6B6A64" stroke-width="2" /><rect x="33" y="7" width="18" height="7" rx="1.5" fill="#6B6A64" /><rect x="59.5" y="8" width="2.5" height="5" rx="1" fill="#6B6A64" /></svg>
+            </div>
+            <div class="ntf" id="s4-ntf">
+              <div class="ex">مثال</div>
+              <div class="row" id="s4-r1"><div class="hl"></div>
+                <svg viewBox="0 0 24 24"><path d="M12 2.5 L22.5 20.5 H1.5 Z" fill="#C8372D" stroke="#C8372D" stroke-width="1.5" stroke-linejoin="round" /><rect x="11" y="8.5" width="2" height="6.5" rx="1" fill="#FFF" /><circle cx="12" cy="17.6" r="1.25" fill="#FFF" /></svg>
+                <div class="ttl" style="margin: 0">MA-INDAR – Alerte danger probable</div>
+              </div>
+              <div class="row" id="s4-r2"><div class="hl"></div>
+                <svg viewBox="0 0 24 24"><path d="M3 16 a9 9 0 0 1 18 0" fill="none" stroke="#141413" stroke-width="2.2" stroke-linecap="round" /><path d="M12 16 L17 9.5" stroke="#C8372D" stroke-width="2.4" stroke-linecap="round" /><circle cx="12" cy="16" r="1.8" fill="#141413" /></svg>
+                <div class="s4-gauge"><b></b></div>
+              </div>
+              <div class="row" id="s4-r3"><div class="hl"></div>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#141413" stroke-width="2.2" /><path d="M12 7 V12 L15.5 14" fill="none" stroke="#141413" stroke-width="2.2" stroke-linecap="round" /></svg>
+                <div class="bars"><i style="width: 46%; background: #DAD5C9"></i></div>
+              </div>
+              <div class="row" id="s4-r4" style="align-items: flex-start"><div class="hl"></div>
+                <svg viewBox="0 0 24 24"><path d="M9 6 H20 M9 12 H20 M9 18 H20" stroke="#141413" stroke-width="2.2" stroke-linecap="round" /><circle cx="4.5" cy="6" r="1.6" fill="#141413" /><circle cx="4.5" cy="12" r="1.6" fill="#141413" /><circle cx="4.5" cy="18" r="1.6" fill="#141413" /></svg>
+                <div class="bars" style="margin-top: 4px"><i style="width: 100%"></i><i style="width: 92%"></i><i style="width: 70%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div id="s4-silent">
+        <div class="r">
+          <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="#141413" stroke-width="1.7" stroke-linejoin="round" /><path d="M3.5 3.5l17 17" stroke="#D97757" stroke-width="2" stroke-linecap="round" /></svg>
+          <div class="h1">حتى فالسيلانس</div>
+        </div>
+        <div class="sub">فالتيليفونات المتوافقة</div>
+      </div>
+      <div id="s4-tiles">
+        <div class="tile" id="s4-t1"><div class="ic"><svg viewBox="0 0 64 64"><path d="M32 8 L58 54 H6 Z" class="fa" stroke="#C8372D" stroke-width="4" stroke-linejoin="round" /><rect x="29" y="24" width="6" height="17" rx="3" class="fb" /><circle cx="32" cy="47.5" r="3.4" class="fb" /></svg></div><div class="lb">نوع الخطر</div></div>
+        <div class="tile" id="s4-t2"><div class="ic"><svg viewBox="0 0 64 64"><path class="st" d="M10 44 a22 22 0 0 1 44 0" stroke-width="4" /><path d="M32 44 L44 27" stroke="#D97757" stroke-width="5" stroke-linecap="round" /><circle cx="32" cy="44" r="4.5" class="fi" /></svg></div><div class="lb">الخطورة</div></div>
+        <div class="tile" id="s4-t3"><div class="ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" class="st" stroke-width="4" /><path d="M32 18 V32 L42 38" stroke="#D97757" stroke-width="4.5" stroke-linecap="round" fill="none" /></svg></div><div class="lb">الوقت</div></div>
+        <div class="tile" id="s4-t4"><div class="ic"><svg viewBox="0 0 64 64"><path class="st" d="M26 18 H52 M26 32 H52 M26 46 H52" stroke-width="4" /><circle cx="15" cy="18" r="4" class="fc" /><circle cx="15" cy="32" r="4" class="fc" /><circle cx="15" cy="46" r="4" class="fc" /></svg></div><div class="lb">التعليمات</div></div>
+      </div>
+      <div id="s4-free">
+        <div class="r" id="s4-f1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>بلا تسجيل</div>
+        <div class="r" id="s4-f2"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>بلا تطبيق</div>
+        <div class="r" id="s4-f3"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>فابور</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s4";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      const buzz = (sel, t0, dur, amp) => {
+        const n = Math.round(dur / 0.036);
+        for (let i = 0; i < n; i++) {
+          const k = Math.min(1, (n - i) / 6);
+          tl.to(sel, { x: (i % 2 ? -amp : amp) * k, duration: 0.036, ease: "sine.inOut" }, t0 + i * 0.036);
+        }
+        tl.to(sel, { x: 0, duration: 0.05, ease: "sine.out" }, t0 + n * 0.036);
+      };
+      tl.fromTo("#s4-eb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
+      // the close-up: the alert arrives with its sound and the vibration
+      tl.fromTo("#s4-pin", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0);
+      const tNot = at("s4p1", "إشعار", 0.5) - 0.1;
+      tl.fromTo("#s4-ntf", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, tNot);
+      const tSnd = at("s4p1", "بصوت", 1.0) - 0.05;
+      ["#s4-a1", "#s4-a2", "#s4-a3"].forEach((a, i) => {
+        tl.fromTo(a, { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, tSnd + i * 0.1);
+        tl.to(a, { opacity: 0, duration: 0.25 }, tSnd + 1.5 + i * 0.05);
+      });
+      buzz("#s4-phone", at("s4p1", "وفيبراسيون", 1.6) - 0.05, 1.1, 5);
+      // even on silent, on compatible phones
+      tl.fromTo("#s4-silent .r", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at("s4p1", "حتى", 2.6) - 0.05);
+      tl.fromTo("#s4-silent .sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at("s4p1", "فالتيليفونات", 3.3) - 0.05);
+      tl.to("#s4-silent", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, P("s4p2").s - 0.2);
+      // what the message holds: each tile with the line it names
+      const items = [["#s4-t1", "#s4-r1", "نوع"], ["#s4-t2", "#s4-r2", "الخطورة"], ["#s4-t3", "#s4-r3", "الوقت"], ["#s4-t4", "#s4-r4", "والتعليمات"]];
+      items.forEach(([tile, row, w], i) => {
+        const t = at("s4p2", w, 0.2 + i * 0.6) - 0.08;
+        tl.fromTo(tile, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, t);
+        tl.fromTo(row + " .hl", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, t);
+        if (i < 3) tl.to(row + " .hl", { opacity: 0, duration: 0.3, ease: "power2.in" }, at("s4p2", items[i + 1][2], 0.8 + i * 0.6) - 0.08);
+      });
+      tl.to("#s4-r4 .hl", { opacity: 0, duration: 0.3 }, P("s4p3").s - 0.25);
+      tl.to("#s4-tiles", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, P("s4p3").s - 0.25);
+      // no sign-up, no app, free
+      [["#s4-f1", "تسجيل"], ["#s4-f2", "تطبيق"], ["#s4-f3", "وفابور"]].forEach(([r, w], i) => {
+        const t = at("s4p3", w, 0.3 + i * 0.6) - 0.1;
+        tl.fromTo(r, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, t);
+        tl.fromTo(r + " .check", { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(1.8)" }, t + 0.05);
+      });
+      tl.to("#s4-mi", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, DUR - 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,122 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s3-div { position: absolute; left: 959px; top: 170px; width: 2px; height: 720px; background: var(--line); transform-origin: 50% 0; }
+    .s3-lab { position: absolute; top: 150px; width: 700px; text-align: center; }
+    .s3-lab .en { font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; line-height: 1.1; direction: ltr; }
+    .s3-lab .ar { margin-top: 10px; font-weight: 600; font-size: 34px; color: var(--muted); }
+    #s3-labL { left: 130px; top: 120px; }
+    #s3-labR { left: 1090px; top: 120px; }
+    #s3-ant { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: visible; }
+    #s3-L .mph { transform: scale(1.7); }
+    #s3-L .mph .ring { border-width: 2px; }
+    #s3-smsw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(1.25); transform-origin: 1440px 300px; }
+    #s3-sphone { left: 1290px; top: 300px; height: 470px; }
+    #s3-sphone .scr .on { opacity: 1; background: #FAF9F5; }
+    .s3-head { position: absolute; left: 0; right: 0; top: 52px; height: 92px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      border-bottom: 1.5px solid var(--line); direction: ltr; }
+    .s3-av { width: 50px; height: 50px; border-radius: 50%; background: var(--clay); display: grid; place-items: center; }
+    .s3-av svg { width: 28px; height: 28px; }
+    #s3-from { font-family: "Inter", sans-serif; font-weight: 700; font-size: 24px; line-height: 1; position: relative; }
+    #s3-from i { position: absolute; left: 0; right: 0; bottom: -6px; height: 4px; border-radius: 2px; background: var(--clay); transform-origin: 0 50%; }
+    #s3-bub { top: 186px; padding-top: 30px; }
+    #s3-bub .ex { top: -16px; right: auto; left: 12px; }
+    #s3-bub .t { font-weight: 700; font-size: 23px; color: var(--alert); line-height: 1.2; }
+    #s3-bub .bars { margin-top: 10px; display: grid; gap: 7px; }
+    #s3-bub .bars i { display: block; height: 9px; border-radius: 5px; background: #E7E3D9; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="mi" id="s3-mi">
+      <div class="eyebrow" id="s3-eb">جوج تقنيات</div>
+      <div id="s3-div"></div>
+      <div id="s3-L">
+        <div class="s3-lab" id="s3-labL"><div class="en">Cell Broadcast</div><div class="ar">البث الخلوي</div></div>
+        <svg id="s3-ant" viewBox="0 0 960 1080">
+          <defs><clipPath id="s3-wclip"><rect x="236" y="120" width="724" height="800" /></clipPath></defs>
+          <g clip-path="url(#s3-wclip)">
+            <circle id="s3-w1" cx="210" cy="600" r="20" fill="none" stroke="#D97757" stroke-width="4" opacity="0" />
+            <circle id="s3-w2" cx="210" cy="600" r="20" fill="none" stroke="#D97757" stroke-width="4" opacity="0" />
+            <circle id="s3-w3" cx="210" cy="600" r="20" fill="none" stroke="#D97757" stroke-width="4" opacity="0" />
+          </g>
+          <g id="s3-mast">
+            <path class="st" d="M172 862 L204 612 M248 862 L216 612 M180 800 L240 800 M187 742 L233 742 M193 686 L227 686 M180 800 L233 742 L193 686" stroke-width="5" />
+            <path class="st" d="M150 862 H270" stroke-width="5" />
+            <circle cx="210" cy="600" r="13" class="fc" />
+          </g>
+        </svg>
+        <div class="mph" id="s3-p1" data-xy="532,340"><div class="b"><i></i><i class="lit"></i></div><div class="ring"></div></div>
+        <div class="mph" id="s3-p2" data-xy="605,466"><div class="b"><i></i><i class="lit"></i></div><div class="ring"></div></div>
+        <div class="mph" id="s3-p3" data-xy="630,610"><div class="b"><i></i><i class="lit"></i></div><div class="ring"></div></div>
+        <div class="mph" id="s3-p4" data-xy="605,754"><div class="b"><i></i><i class="lit"></i></div><div class="ring"></div></div>
+        <div class="mph" id="s3-p5" data-xy="558,860"><div class="b"><i></i><i class="lit"></i></div><div class="ring"></div></div>
+      </div>
+      <div id="s3-R">
+        <div class="s3-lab" id="s3-labR"><div class="en">SMS</div><div class="ar">رسالة نصية</div></div>
+        <div id="s3-smsw">
+          <div class="phone" id="s3-sphone">
+            <div class="scr">
+              <div class="on"></div>
+              <div class="notch"></div>
+              <div class="s3-head"><div class="s3-av"><svg viewBox="0 0 24 24"><path d="M12 3 L21.5 19.5 H2.5 Z" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linejoin="round" /><path d="M12 9.5 V13.5" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="16.5" r="1.2" fill="#FFF" /></svg></div><div id="s3-from">MA-INDAR<i id="s3-ul"></i></div></div>
+              <div class="sms" id="s3-bub">
+                <div class="ex">مثال</div>
+                <div class="t">MA-INDAR – Alerte danger probable</div>
+                <div class="bars"><i style="width: 100%"></i><i style="width: 90%"></i><i style="width: 70%"></i><i style="width: 45%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s3";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      const root = document.querySelector('[data-composition-id="s3"]');
+      root.querySelectorAll("#s3-L .mph").forEach((e) => {
+        const [x, y] = e.dataset.xy.split(",").map(Number);
+        e.style.left = x + "px";
+        e.style.top = y + "px";
+      });
+      const phones = ["#s3-p1", "#s3-p2", "#s3-p3", "#s3-p4", "#s3-p5"];
+
+      // two techniques: the screen splits
+      tl.fromTo("#s3-eb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
+      tl.fromTo("#s3-div", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power3.inOut" }, 0.05);
+      // left: cell broadcast
+      const tL = P("s3p2").s - 0.1;
+      tl.fromTo("#s3-labL", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, tL);
+      tl.fromTo("#s3-mast", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, tL + 0.1);
+      tl.fromTo(phones.map((p) => p + " .b"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "expo.out" }, tL + 0.25);
+      // the waves reach every phone at the same moment ("فنفس اللحظة")
+      const tHit = at("s3p2", "اللحظة", 3.6) - 0.05;
+      ["#s3-w1", "#s3-w2", "#s3-w3"].forEach((w, i) => {
+        const t0 = tHit - 0.75 + i * 0.38;
+        tl.fromTo(w, { attr: { r: 20 }, opacity: 0.85 }, { attr: { r: 760 }, opacity: 0, duration: 1.4, ease: "none", immediateRender: false }, t0);
+      });
+      // the first wave front (r 20 -> 760 in 1.4 s) passes r = 430 after 0.78 s
+      const tOn = tHit - 0.75 + 0.78;
+      phones.forEach((p) => {
+        tl.fromTo(p + " .lit", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, tOn);
+        tl.fromTo(p + " .ring", { opacity: 0.8, scale: 0.5 }, { opacity: 0, scale: 1.3, duration: 0.7, ease: "power2.out", immediateRender: false }, tOn);
+      });
+      // right: SMS from MA-INDAR
+      const tR = P("s3p3").s - 0.1;
+      tl.fromTo("#s3-labR", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, tR);
+      tl.fromTo("#s3-sphone", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, tR + 0.05);
+      tl.fromTo("#s3-bub", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, tR + 0.3);
+      tl.fromTo("#s3-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, at("s3p3", "MA-INDAR", 1.3) - 0.05);
+      tl.to("#s3-mi", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, DUR - 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,117 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s5-map { position: absolute; inset: 0; }
+    #s5-ov { position: absolute; inset: 0; }
+    #s5-pt { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; }
+    #s5-pt svg { position: absolute; left: -80px; top: -80px; width: 160px; height: 160px; overflow: visible; }
+    .s5-chip { position: absolute; left: 0; top: 0; opacity: 0; }
+    .s5-chip .chip { font-size: 32px; transform: translate(-50%, -50%); }
+    #s5-title { position: absolute; right: 200px; top: 236px; text-align: right; }
+    #s5-title .h2 { font-size: 54px; }
+    #s5-title .sep { color: var(--faint); font-weight: 400; margin: 0 10px; }
+    #s5-title .d { color: var(--clay-text); }
+    #s5-title .part { display: inline-block; }
+    #s5-title .card { display: inline-block; background: rgba(250, 249, 245, 0.92); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 30px 22px; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div class="mi" id="s5-mi">
+      <div id="s5-map"></div>
+      <div id="s5-ov" class="over3d">
+        <div id="s5-pt">
+          <svg viewBox="-80 -80 160 160">
+            <circle id="s5-pr1" r="12" fill="none" stroke="#D97757" stroke-width="3" opacity="0" />
+            <circle id="s5-pr2" r="12" fill="none" stroke="#D97757" stroke-width="3" opacity="0" />
+            <circle id="s5-pd" r="10" fill="#D97757" stroke="#FAF9F5" stroke-width="3" />
+          </svg>
+        </div>
+        <div class="s5-chip" id="s5-c1"><div class="chip">جهة درعة-تافيلالت</div></div>
+        <div class="s5-chip" id="s5-c2"><div class="chip">إقليم ميدلت</div></div>
+        <div class="s5-chip" id="s5-c3"><div class="chip clay">جماعة سيدي عياد</div></div>
+      </div>
+      <div class="eyebrow over3d on-map" id="s5-eb">التجربة</div>
+      <div id="s5-title" class="over3d"><div class="card"><span class="h2">
+        <span class="part" id="s5-a">سيدي عياد</span><span class="part" id="s5-b"><span class="sep">–</span>إقليم ميدلت</span><span class="part" id="s5-c"><span class="sep">|</span><span class="d"><span class="lat">24</span> نونبر</span></span>
+      </span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s5";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      const G = window.GEO;
+      const root = document.querySelector('[data-composition-id="s5"]');
+      const map = MIMap.create(root.querySelector("#s5-map"), "s5m", { regions: true, draa: true, midelt: true, sidi: true });
+      const L = map.layers;
+      const sidi = G.sidi.c, mid = G.midelt.c;
+      const draaC = [(G.draa.bbox[0] + G.draa.bbox[2]) / 2, (G.draa.bbox[1] + G.draa.bbox[3]) / 2];
+
+      // the dive lands on the commune as the voice names it
+      const tA = at("s5p2", "سيدي", 2.8) - 0.05;
+      const t0 = Math.max(P("s5p1").e - 0.2, tA - 2.7);
+      const k1 = t0 + (tA - t0) * 0.34, k2 = t0 + (tA - t0) * 0.62;
+      const SID = MIMap.SIDI_CAM;
+      const cam = MIMap.path([
+        { t: 0, s: 1.06, x: 430, y: 426, sx: 760, sy: 528, tilt: 0 },
+        { t: t0, s: 1.06, x: 430, y: 426, sx: 760, sy: 528, tilt: 0 },
+        { t: k1, s: 3.7, x: draaC[0], y: draaC[1], sx: 800, sy: 560, tilt: 6 },
+        { t: k2, s: 9.5, x: mid[0], y: mid[1], sx: 790, sy: 570, tilt: 16 },
+        { t: tA, s: SID.s, x: SID.x, y: SID.y, sx: SID.sx, sy: SID.sy, tilt: SID.tilt },
+      ]);
+      const pt = root.querySelector("#s5-pt");
+      const chips = [["#s5-c1", draaC], ["#s5-c2", [mid[0], G.midelt.bbox[1] + 8]], ["#s5-c3", [sidi[0], G.sidi.bbox[1] - 1.2]]]
+        .map(([sel, p]) => [root.querySelector(sel), p]);
+      const ramp = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
+      const render = (t) => {
+        const c = map.set(cam(t));
+        map.relief(c.s);
+        L.regions.setAttribute("opacity", (0.9 * ramp(c.s, 1.6, 2.6)).toFixed(3));
+        const q = map.project(sidi[0], sidi[1]);
+        pt.style.transform = `translate(${q.x}px, ${q.y}px)`;
+        pt.style.opacity = (1 - ramp(c.s, 12, 20)).toFixed(3);
+        for (const [e, p] of chips) {
+          const r = map.project(p[0], p[1]);
+          e.style.transform = `translate(${r.x}px, ${r.y}px)`;
+        }
+      };
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+
+      tl.fromTo("#s5-map", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 0);
+      tl.fromTo("#s5-eb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.15);
+      // a test point pulses
+      tl.fromTo("#s5-pd", { attr: { r: 0 } }, { attr: { r: 10 }, duration: 0.45, ease: "back.out(2)" }, P("s5p1").s + 0.1);
+      for (let i = 0; i < 3; i++) {
+        ["#s5-pr1", "#s5-pr2"].forEach((r, j) => {
+          tl.fromTo(r, { attr: { r: 12 }, opacity: 0.9 }, { attr: { r: 58 }, opacity: 0, duration: 1.0, ease: "power2.out", immediateRender: false }, P("s5p1").s + 0.3 + i * 0.7 + j * 0.35);
+        });
+      }
+      // region, then province, then commune light up as the camera passes them
+      const on = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out", immediateRender: false }, t);
+      const off = (sel, t, d = 0.3) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      on("#s5m-draa", t0 + 0.2, 0.4); on("#s5m-draaProv", t0 + 0.5, 0.4);
+      on("#s5-c1", t0 + 0.05, 0.25); off("#s5-c1", k1 + 0.75, 0.2);
+      on("#s5m-midelt", k1 + 0.1, 0.35); off("#s5m-draa", k2 - 0.1, 0.4);
+      // arriving on the commune the province keeps its outline only (as in scene 6)
+      tl.fromTo("#s5m-midelt", { attr: { "fill-opacity": 1 } }, { attr: { "fill-opacity": 0 }, duration: 0.6, ease: "power2.inOut", immediateRender: false }, k2 + 0.1);
+      on("#s5-c2", k1 + 0.2, 0.25); off("#s5-c2", k2 + 0.3, 0.2);
+      on("#s5m-sidi", k2 + 0.05, 0.35);
+      on("#s5-c3", tA - 0.1, 0.25);
+      // «سيدي عياد – إقليم ميدلت | 24 نونبر», each part on its word
+      tl.fromTo("#s5-title .card", { opacity: 0 }, { opacity: 1, duration: 0.2 }, tA);
+      tl.fromTo("#s5-a", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, tA);
+      tl.fromTo("#s5-b", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, at("s5p2", "فإقليم", 3.8) - 0.05);
+      tl.fromTo("#s5-c", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, at("s5p2", "24", 4.8) - 0.05);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
