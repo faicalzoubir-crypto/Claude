@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the 8 photos supplied by the user (no other images are allowed in this film).
+"""Prepare the photos supplied by the user (img1-img9) (no other images are allowed in this film).
 
 Put the originals in source/ as img1.jpg … img8.jpg (.jpeg / .png / .webp also work), then:
 
@@ -30,6 +30,7 @@ DESC = {
     6: "Brahim Diaz's penalty saved by Mendy",
     7: "The CAS sign in Lausanne",
     8: "Senegal celebrating with the AFCON trophy",
+    9: "Wydad president speaking to the press after the match",
 }
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -68,7 +69,7 @@ def background(im):
     return ImageEnhance.Brightness(bg).enhance(0.42)
 
 
-for n in range(1, 9):
+for n in range(1, 10):
     src = find_source(n)
     if src:
         im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")

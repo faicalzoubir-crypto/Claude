@@ -3,10 +3,10 @@
 GOAL: the viewer understands why CAS ruled opposite ways: a forfeit is decided by the referee on the pitch,
 not by a committee months later. Then they answer the closing question in the comments.
 
-OUTPUT: HyperFrames, 1080 × 1920, 30 fps, 91 s, Moroccan Darija (Arabic script, RTL), captions burned in.
+OUTPUT: HyperFrames, 1080 × 1920, 30 fps, 98 s, Moroccan Darija (Arabic script, RTL), captions burned in.
 
-TIME: fixed scene windows from the brief: s1 0–7 · s2 7–19 · s3 19–31 · s4 31–46 · s5 46–59 · s6 59–72 ·
-s7 72–83 · s8 83–91. Inside each window every beat is tied to a spoken word (script.json `anchors` →
+TIME: the brief's scene windows plus s2b (added 27 Nov at the user's request): s1 0–7 · s2 7–19 · s2b 19–26 ·
+s3 26–38 · s4 38–53 · s5 53–66 · s6 66–79 · s7 79–90 · s8 90–98. Inside each window every beat is tied to a spoken word (script.json `anchors` →
 cues.js). Until the user's recording exists, word times are ESTIMATED (tools/build.py).
 
 LOOK (the user's brief, which overrides brand/BRAND.md for this film):
@@ -24,7 +24,7 @@ LOOK (the user's brief, which overrides brand/BRAND.md for this film):
   (clear of the right-hand action rail).
 - progress bar: 7 px gold at y 0, fills right → left over 91 s. Fade to black over the last 0.5 s.
 
-OBJECTS: only the user's 8 photos (placeholders until they arrive); no logos, no generated or stock images.
+OBJECTS: only the user's photos (8 + photo 9 added for s2b) (placeholders until they arrive); no logos, no generated or stock images.
 
 MOTION:
 - arrivals `expo.out` 0.5–0.7 s with a 26–40 px rise (the brief's fade + slide up); hero numbers blur-in;
@@ -37,6 +37,8 @@ SHOTS:
 1. s1 hook: frame 0 = both photos + labels + «جوج نهائيات.»; second line on «خرج»; gold «ونتيجة معاكسة» on «معاكسة».
 2. s2 Radès: card img1; 4 lines on «31», «فالدقيقة», «والفار», «الوداد»; counter 00:00:00 → 01:25:00 on «ساعة»;
    red stamp «الحكم صفّر النهاية» on «الحكم».
+2b. s2b statement (photo 9, IMG_7449): label «رادس · من بعد الماتش»; «رئيس الوداد:» then «حنا مانسحبناش،»
+   on «حنا» and «الحكم لي قرر يصفر نهاية المباراة» («الحكم» in red) on «الحكم». Narration = the user's sentence.
 3. s3 2019 path: card img2; 4-point red timeline on «الكاف», «الطاس», «لجنة», «وفـ2020» (last gold); sources.
 4. s4 Rabat: card img3 → 4 («ربع») → 5 («ماني») → 6 («دياز»), text beats per photo; green stamp on «والسنغال».
 5. s5 2026 path: card img7; 3-point green timeline; img8 + gold stamp «السنغال بطلة» on «رجعات» (≈ 0:55).

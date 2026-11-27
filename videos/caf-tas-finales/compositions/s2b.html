@@ -1,0 +1,58 @@
+<template>
+  <style>
+    /*@shared*/
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 500; src: url("assets/fonts/tajawal-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 700; src: url("assets/fonts/tajawal-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Tajawal"; font-weight: 900; src: url("assets/fonts/tajawal-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; font-family: "Tajawal", sans-serif; direction: rtl; color: #FFFFFF; overflow: hidden; }
+    .bgph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,28,0.50) 0%, rgba(9,14,28,0.30) 38%, rgba(9,14,28,0.82) 58%, rgba(9,14,28,0.95) 100%); }
+    .label { position: absolute; top: 262px; right: 90px; height: 60px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 32px; line-height: 64px; color: #FFFFFF; white-space: nowrap; }
+    .red { background: #E24848; }
+    .green { background: #26B070; }
+    .card { position: absolute; left: 90px; width: 900px; border-radius: 28px; overflow: hidden; background: #1A2440; box-shadow: 0 26px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .kb { position: absolute; inset: 0; }
+    .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; }
+    .ln { position: absolute; left: 90px; right: 90px; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .stamp-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 16px; padding: 4px 36px 12px; font-weight: 900; font-size: 68px; line-height: 1.2; background: rgba(9,14,28,0.55); }
+    /*@/shared*/
+    #s2b-card { top: 340px; height: 540px; }
+    #s2b-kb img { object-position: 58% 40%; }
+    #s2b-kb { transform-origin: 58% 40%; }
+    #s2b-who { top: 930px; font-size: 44px; font-weight: 700; color: #9AA6BC; }
+    #s2b-q1 { top: 990px; font-size: 86px; font-weight: 900; color: #FFFFFF; }
+    #s2b-q2 { top: 1112px; font-size: 50px; font-weight: 700; color: #E3E8F1; }
+    .s2b-ref { color: #E24848; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="s2b" data-width="1080" data-height="1920">
+    <img id="s2b-bg" class="bgph" src="assets/images/img9-bg.jpg" alt="" />
+    <div class="veil"></div>
+    <div id="s2b-card" class="card" data-layout-allow-overflow><div class="kb" id="s2b-kb"><img src="assets/images/img9.jpg" alt="" /></div><div class="strip red"></div></div>
+    <div id="s2b-label" class="label red">رادس · من بعد الماتش</div>
+    <div id="s2b-who" class="ln">رئيس الوداد:</div>
+    <div id="s2b-q1" class="ln">حنا مانسحبناش،</div>
+    <div id="s2b-q2" class="ln"><span class="s2b-ref">الحكم</span> لي قرر يصفر نهاية المباراة</div>
+  </div>
+  <script>
+    (function () {
+      const A = window.CUES.a.s2b, D = window.CUES.scenes.s2b.dur;
+      const tl = gsap.timeline({ paused: true });
+      const up = (sel, t, dy) => tl.fromTo(sel, { opacity: 0, y: dy || 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, t);
+      tl.fromTo("#s2b-bg", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo("#s2b-card", { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#s2b-kb", { scale: 1.02 }, { scale: 1.1, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s2b-label", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.15);
+      up("#s2b-who", Math.max(0.3, A.pres - 0.05), 20);
+      tl.fromTo("#s2b-q1", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, A.q1 - 0.08);
+      up("#s2b-q2", A.q2 - 0.08);
+      tl.to(["#s2b-who", "#s2b-q1", "#s2b-q2", "#s2b-label"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, D - 0.28);
+      tl.to(["#s2b-card", "#s2b-bg"], { opacity: 0, duration: 0.28, ease: "power2.in" }, D - 0.3);
+      window.__timelines["s2b"] = tl;
+    })();
+  </script>
+</template>

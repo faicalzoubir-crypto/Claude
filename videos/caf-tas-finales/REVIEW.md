@@ -5,6 +5,8 @@
   img1 IMG_7434 (Wydad) · img2 IMG_7435 (Espérance) · img3 IMG_7437 (TV frame of the walk-off, the user's
   "Img 3") · img4 bottom panel of the IMG_7438 collage (Mané) · img5 top panel of the IMG_7439 collage (Mané)
   · img6 the penalty (Díaz / Mendy; the user labelled it "Img 5") · img7 IMG_5965 (CAS) · img8 IMG_7441.
+- 27 Nov: scene s2b added (19–26 s, the Wydad president's statement, img9 IMG_7449), film now 98 s.
+  Guillemets «» left out of the on-screen quote: they render mirrored in RTL; «رئيس الوداد:» introduces it.
 - img1 (470 px), img4 (399 px), img5 (495 px) and img2 (770 px) are small web copies: upscaled with Lanczos +
   light sharpening, still soft. Because img1 is too small for a half-screen, s1 is two rounded cards.
 - No voice yet: captions and beats run on ESTIMATED word times. Voice → `assets/voice/`, align the words

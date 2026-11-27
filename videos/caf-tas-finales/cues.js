@@ -10,28 +10,32 @@ window.CUES = {
    "start": 7,
    "dur": 12
   },
-  "s3": {
+  "s2b": {
    "start": 19,
+   "dur": 7
+  },
+  "s3": {
+   "start": 26,
    "dur": 12
   },
   "s4": {
-   "start": 31,
+   "start": 38,
    "dur": 15
   },
   "s5": {
-   "start": 46,
+   "start": 53,
    "dur": 13
   },
   "s6": {
-   "start": 59,
+   "start": 66,
    "dur": 13
   },
   "s7": {
-   "start": 72,
+   "start": 79,
    "dur": 11
   },
   "s8": {
-   "start": 83,
+   "start": 90,
    "dur": 8
   }
  },
@@ -52,6 +56,12 @@ window.CUES = {
    "minutes": 9.76,
    "ref": 10.304,
    "vo_end": 11.403
+  },
+  "s2b": {
+   "pres": 0.35,
+   "q1": 2.937,
+   "q2": 4.095,
+   "vo_end": 6.388
   },
   "s3": {
    "r1": 0.35,
