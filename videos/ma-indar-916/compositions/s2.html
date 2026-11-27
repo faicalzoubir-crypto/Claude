@@ -1,0 +1,125 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s2-map { position: absolute; inset: 0; }
+    #s2-ov { position: absolute; inset: 0; }
+    #s2-zone { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; }
+    #s2-zone svg { position: absolute; left: -400px; top: -400px; width: 800px; height: 800px; overflow: visible; }
+    #s2-txt { position: absolute; right: 192px; left: 120px; top: 352px; text-align: right; }
+    #s2-txt .card { display: inline-block; background: rgba(250, 249, 245, 0.92); border-radius: 18px; padding: 6px 22px 16px; margin-right: -22px; }
+    #s2-h { font-size: 62px; }
+    #s2-sub { margin-top: 10px; font-size: 38px; font-weight: 600; color: var(--muted); }
+    #s2-tiles { position: absolute; left: 120px; right: 300px; top: 1010px; height: 200px; }
+    #s2-t1 { right: 0; top: 0; }
+    #s2-t2 { right: 260px; top: 0; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="mi" id="s2-mi">
+      <div id="s2-map"></div>
+      <div id="s2-ov">
+        <div id="s2-zone">
+          <svg viewBox="-400 -400 800 800">
+            <circle id="s2-zfill" cx="0" cy="0" r="100" fill="rgba(200,55,45,0.16)" stroke="#C8372D" stroke-width="3.5" stroke-dasharray="10 9" opacity="0" />
+            <circle id="s2-zr1" cx="0" cy="0" r="100" fill="none" stroke="#C8372D" stroke-width="3" opacity="0" />
+            <circle id="s2-zr2" cx="0" cy="0" r="100" fill="none" stroke="#C8372D" stroke-width="3" opacity="0" />
+          </svg>
+        </div>
+        <!-- phones: data-ll = lon,lat; data-in = inside the zone -->
+        <div class="mph" id="s2-p1" data-ll="-5.27,35.17" data-in="1"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p2" data-ll="-5.62,34.93" data-in="1"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p3" data-ll="-4.95,34.98" data-in="1"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p4" data-ll="-5.35,34.68" data-in="1"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p5" data-ll="-5.80,35.76"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p6" data-ll="-3.93,35.24"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p7" data-ll="-6.84,34.02"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p8" data-ll="-7.60,33.57"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p9" data-ll="-5.00,34.03"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p10" data-ll="-1.91,34.68"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p11" data-ll="-8.00,31.63"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p12" data-ll="-9.60,30.42"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p13" data-ll="-4.43,31.93"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p14" data-ll="-10.06,28.99"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p15" data-ll="-13.20,27.15"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s2-p16" data-ll="-15.94,23.71"><div class="b"><i></i><i class="lit"></i></div></div>
+      </div>
+      <div class="eyebrow on-map" id="s2-eb">شنو هو؟</div>
+      <div id="s2-txt"><div class="card">
+        <div class="h1" id="s2-h"><span class="word">النظام</span> <span class="word">الوطني</span> <span class="word">للإنذار</span></div>
+        <div id="s2-sub">وزارة الداخلية</div>
+      </div></div>
+      <div id="s2-tiles">
+        <div class="tile" id="s2-t1">
+          <div class="ic"><svg viewBox="0 0 64 64"><path class="st" d="M15 31 L32 17 L49 31" /><path class="st" d="M20 28 V42 H44 V28" /><rect x="28" y="33" width="8" height="9" class="fi" /><path d="M6 46 q6.5 -5 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#D97757" stroke-width="3.4" stroke-linecap="round" /><path d="M6 54 q6.5 -5 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#D97757" stroke-width="3.4" stroke-linecap="round" /></svg></div>
+          <div class="lb">الفيضانات</div>
+        </div>
+        <div class="tile" id="s2-t2">
+          <div class="ic"><svg viewBox="0 0 64 64"><path d="M33 7 C41 17 47 24 47 34 C47 43 40 49 32 49 C24 49 18 43 18 35 C18 28 22 24 25 18 C27 24 29 27 32 27 C33 21 32 13 33 7 Z" class="fc" /><path d="M32 49 C28 49 26 46 26 42 C26 38 29 35 30 32 C32 36 36 38 36 42 C36 46 35 49 32 49 Z" fill="#FAF9F5" /><path class="st" d="M10 57 H54" /><path class="st" d="M12 57 L17 46 L22 57 M42 57 L47 46 L52 57" /></svg></div>
+          <div class="lb">حرائق الغابات</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s2";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      const root = document.querySelector('[data-composition-id="s2"]');
+      const map = MIMap.create(root.querySelector("#s2-map"), "s2m", { relief: ["country"] });
+      const zc = MIMap.ll(-5.35, 34.95), ZR = 50; // zone centre (map units) and radius
+      const phones = [...root.querySelectorAll(".mph")].map((e) => {
+        const [lo, la] = e.dataset.ll.split(",").map(Number);
+        return { e, p: MIMap.ll(lo, la), inside: e.dataset.in === "1" };
+      });
+
+      // camera: the whole country, then a push toward the zone when its phones light
+      const tZone = at("s2p2", "رسالة", 0.6) - 0.1;
+      const cam = MIMap.path([
+        { t: 0, s: 1.15, x: 430, y: 426, sx: 560, sy: 1010, tilt: 0 },
+        { t: tZone + 0.2, s: 1.15, x: 430, y: 426, sx: 560, sy: 1010, tilt: 0 },
+        { t: tZone + 1.5, s: 2.5, x: zc[0], y: zc[1] + 70, sx: 520, sy: 880, tilt: 0 },
+      ]);
+      const zone = root.querySelector("#s2-zone");
+      const render = (t) => {
+        map.set(cam(t));
+        const z = map.project(zc[0], zc[1]);
+        zone.style.transform = `translate(${z.x}px, ${z.y}px) scale(${(ZR * map.state().s) / 100})`;
+        for (const ph of phones) {
+          const q = map.project(ph.p[0], ph.p[1]);
+          ph.e.style.transform = `translate(${q.x}px, ${q.y}px) scale(${Math.min(0.9, 0.5 * Math.sqrt(map.state().s)).toFixed(3)})`;
+        }
+      };
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+
+      tl.fromTo("#s2-map", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 0);
+      tl.fromTo(".mph .b", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: "expo.out" }, 0.25);
+      tl.fromTo("#s2-eb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.2);
+      tl.fromTo("#s2-txt .card", { opacity: 0 }, { opacity: 1, duration: 0.2 }, P("s2p1").s - 0.05);
+      tl.fromTo("#s2-h .word", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.09, ease: "power2.out" }, P("s2p1").s);
+      tl.fromTo("#s2-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at("s2p1", "وزارة", 1.6) - 0.05);
+      // a threatened zone lights in red; only its phones light
+      tl.fromTo("#s2-zfill", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, tZone);
+      [["#s2-zr1", 0], ["#s2-zr2", 0.45]].forEach(([r, d]) => {
+        tl.fromTo(r, { attr: { r: 100 }, opacity: 0.7 }, { attr: { r: 150 }, opacity: 0, duration: 1.0, ease: "power2.out", immediateRender: false }, tZone + 1.4 + d);
+      });
+      const tPh = at("s2p2", "تيليفون", 1.6) - 0.05;
+      phones.filter((p) => p.inside).forEach((p, i) => {
+        tl.fromTo(p.e.querySelector(".lit"), { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, tPh + i * 0.06);
+      });
+      // what it warns about
+      tl.fromTo("#s2-t1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at("s2p2", "الفيضانات", 3.6) - 0.1);
+      tl.fromTo("#s2-t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at("s2p2", "حرائق", 4.6) - 0.1);
+      tl.to(["#s2-map", "#s2-ov", "#s2-txt", "#s2-tiles", "#s2-eb"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, DUR - 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

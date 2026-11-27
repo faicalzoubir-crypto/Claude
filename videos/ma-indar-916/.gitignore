@@ -1,0 +1,5 @@
+renders/
+.hyperframes/
+snapshots/
+# intermediate music file (tools/music.py commits only bed.m4a)
+assets/music/bed.wav

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <!-- generic mountain village, no name (portrait): far range, snow caps, hills, flat-roofed houses -->
+  <path d="M0 820 L120 700 L240 760 L380 610 L520 740 L660 590 L800 720 L940 640 L1080 700 L1080 1920 L0 1920 Z" fill="#E7E1D4"/>
+  <path d="M380 610 L344 643 L366 638 L382 652 L400 636 L420 645 Z M660 590 L622 625 L646 619 L662 634 L680 617 L702 627 Z M940 640 L906 671 L928 666 L942 680 L958 664 L978 673 Z" fill="#FAF9F5"/>
+  <path d="M0 900 C 220 830 420 860 600 852 C 780 844 900 800 1080 812 L1080 1920 L0 1920 Z" fill="#DDD6C7"/>
+  <path d="M0 990 C 300 960 700 982 1080 962 L1080 1920 L0 1920 Z" fill="#EEE8DC"/>
+  <g transform="translate(-314 391) scale(0.85)">
+    <rect x="760" y="610" width="120" height="86" fill="#E6D7BD"/><rect x="880" y="610" width="34" height="86" fill="#D3BF9E"/>
+    <rect x="785" y="632" width="16" height="20" fill="#2B2925"/><rect x="830" y="632" width="16" height="20" fill="#2B2925"/>
+    <rect x="900" y="585" width="140" height="112" fill="#EBDDC4"/><rect x="1040" y="585" width="38" height="112" fill="#D6C2A2"/>
+    <rect x="925" y="612" width="18" height="22" fill="#2B2925"/><rect x="975" y="612" width="18" height="22" fill="#2B2925"/><rect x="955" y="655" width="26" height="42" fill="#2B2925"/>
+    <rect x="1090" y="625" width="96" height="72" fill="#E4D4B8"/><rect x="1186" y="625" width="28" height="72" fill="#CFBA98"/>
+    <rect x="1112" y="645" width="15" height="18" fill="#2B2925"/><rect x="1150" y="645" width="15" height="18" fill="#2B2925"/>
+    <rect x="690" y="650" width="74" height="54" fill="#E9DBC1"/><rect x="764" y="650" width="22" height="54" fill="#D4C0A0"/>
+    <rect x="708" y="666" width="13" height="16" fill="#2B2925"/>
+    <rect x="980" y="540" width="60" height="45" fill="#EFE3CC"/><rect x="1040" y="540" width="18" height="45" fill="#D9C6A7"/>
+    <rect x="1000" y="552" width="12" height="15" fill="#2B2925"/>
+    <path d="M640 704 H1240" stroke="#CFC7B5" stroke-width="3"/>
+    <g fill="#BDB79F">
+      <circle cx="640" cy="680" r="26"/><rect x="636" y="690" width="8" height="22" fill="#8F8A76"/>
+      <circle cx="1255" cy="676" r="22"/><rect x="1251" y="684" width="8" height="20" fill="#8F8A76"/>
+    </g>
+  </g>
+</svg>

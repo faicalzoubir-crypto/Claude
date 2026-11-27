@@ -1,0 +1,103 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s1-stage { position: absolute; inset: 0; }
+    #s1-move { position: absolute; inset: 0; transform-origin: 540px 760px; }
+    #s1-scale { position: absolute; inset: 0; transform: scale(1.3); transform-origin: 540px 760px; }
+    #s1-phone { left: 390px; top: 454px; }
+    #s1-ntf { opacity: 0; }
+    #s1-ntf .ttl { font-size: 25px; }
+    #s1-ntf .ex { font-size: 25px; }
+    #s1-w1, #s1-w2, #s1-w3 { opacity: 0; }
+    #s1-toast { position: absolute; left: 50%; top: 150px; width: 112px; margin-left: -56px; height: 64px; border-radius: 32px;
+      background: #34332F; display: flex; align-items: center; justify-content: center; z-index: 2; }
+    #s1-toast svg { width: 34px; height: 34px; }
+    #s1-rings { position: absolute; left: 540px; top: 760px; width: 0; height: 0; overflow: visible; }
+    #s1-rings svg { position: absolute; left: -600px; top: -600px; width: 1200px; height: 1200px; overflow: visible; }
+    #s1-title { position: absolute; left: 120px; right: 192px; top: 330px; text-align: center; }
+    #s1-name { font-family: "Inter", sans-serif; font-weight: 700; font-size: 124px; line-height: 1; letter-spacing: -0.02em; direction: ltr; }
+    #s1-name b { color: var(--clay); font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="mi" id="s1-mi">
+      <div id="s1-stage">
+        <div id="s1-move">
+          <div id="s1-rings">
+            <svg viewBox="-600 -600 1200 1200">
+              <circle id="s1-r1" cx="0" cy="0" r="400" fill="none" stroke="#C8372D" stroke-width="4" opacity="0" />
+              <circle id="s1-r2" cx="0" cy="0" r="400" fill="none" stroke="#C8372D" stroke-width="4" opacity="0" />
+              <circle id="s1-r3" cx="0" cy="0" r="400" fill="none" stroke="#C8372D" stroke-width="4" opacity="0" />
+              <circle id="s1-r4" cx="0" cy="0" r="400" fill="none" stroke="#C8372D" stroke-width="4" opacity="0" />
+            </svg>
+          </div>
+          <div id="s1-scale">
+            <div id="s1-phone" class="phone">
+              <div class="scr">
+                <div class="notch"></div>
+                <div class="on" id="s1-on"></div>
+                <div class="sbar">
+                  <svg viewBox="0 0 34 20"><rect x="1" y="13" width="5" height="6" rx="1" fill="#8E8B82" /><rect x="9" y="9" width="5" height="10" rx="1" fill="#8E8B82" /><rect x="17" y="5" width="5" height="14" rx="1" fill="#8E8B82" /><rect x="25" y="1" width="5" height="18" rx="1" fill="#8E8B82" /></svg>
+                  <svg viewBox="0 0 64 20"><g transform="scale(0.85)"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="#8E8B82" stroke-width="2.2" stroke-linejoin="round" /><path d="M3.5 3.5l17 17" stroke="#8E8B82" stroke-width="2.4" stroke-linecap="round" /></g><rect x="30" y="4" width="28" height="13" rx="3.5" fill="none" stroke="#8E8B82" stroke-width="2" /><rect x="33" y="7" width="18" height="7" rx="1.5" fill="#8E8B82" /><rect x="59.5" y="8" width="2.5" height="5" rx="1" fill="#8E8B82" /></svg>
+                </div>
+                <div id="s1-toast">
+                  <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="#F1EEE6" stroke-width="2" stroke-linejoin="round" /><path d="M3.5 3.5l17 17" stroke="#E0896B" stroke-width="2.4" stroke-linecap="round" /></svg>
+                </div>
+                <div class="ntf" id="s1-ntf">
+                  <div class="ex">مثال</div>
+                  <div class="top"><svg viewBox="0 0 24 24"><path d="M12 2.5 L22.5 20.5 H1.5 Z" fill="#C8372D" stroke="#C8372D" stroke-width="1.5" stroke-linejoin="round" /><rect x="11" y="8.5" width="2" height="6.5" rx="1" fill="#FFF" /><circle cx="12" cy="17.6" r="1.25" fill="#FFF" /></svg></div>
+                  <div class="ttl">MA-INDAR – Alerte danger probable</div>
+                  <div class="bars"><i style="width: 100%"></i><i style="width: 86%"></i><i style="width: 62%"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="s1-title">
+          <div id="s1-name"><span class="word" id="s1-w1">MA</span><b class="word" id="s1-w2">-</b><span class="word" id="s1-w3">INDAR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s1";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      // vibration: a run of short alternating nudges, then back to rest
+      const buzz = (sel, t0, dur, amp) => {
+        const n = Math.round(dur / 0.036);
+        for (let i = 0; i < n; i++) {
+          const k = Math.min(1, (n - i) / 6);
+          tl.to(sel, { x: (i % 2 ? -amp : amp) * k, rotation: (i % 2 ? -0.6 : 0.6) * k, duration: 0.036, ease: "sine.inOut" }, t0 + i * 0.036);
+        }
+        tl.to(sel, { x: 0, rotation: 0, duration: 0.05, ease: "sine.out" }, t0 + n * 0.036);
+      };
+      // a dark phone; the silent-mode toast shows first
+      const tSil = at("s1p1", "فالسيلانس", 0.4) - 0.1;
+      tl.fromTo("#s1-toast", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, Math.max(0.05, tSil));
+      // the screen wakes, the alert drops in, the phone vibrates and rings
+      const tHit = at("s1p1", "فجأة", 1.2) - 0.05;
+      tl.to("#s1-toast", { opacity: 0, duration: 0.12, ease: "power2.in" }, tHit - 0.05);
+      tl.to("#s1-on", { opacity: 1, duration: 0.12, ease: "power1.out" }, tHit);
+      tl.fromTo("#s1-ntf", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, tHit + 0.06);
+      buzz("#s1-phone", tHit, 1.45, 7);
+      ["#s1-r1", "#s1-r2", "#s1-r3", "#s1-r4"].forEach((r, i) => {
+        tl.fromTo(r, { attr: { r: 400 }, opacity: 0.6 }, { attr: { r: 540 }, opacity: 0, duration: 0.95, ease: "power2.out", immediateRender: false }, tHit + i * 0.32);
+      });
+      // the name lands above the phone, which steps down
+      const tName = P("s1p2").s - 0.1;
+      tl.fromTo("#s1-move", { y: 0, scale: 1 }, { y: 120, scale: 0.88, duration: 0.6, ease: "power3.inOut" }, tName - 0.3);
+      const tWord = Math.min(at("s1p2", "MA", 0.4) - 0.05, tName + 0.25);
+      tl.fromTo(["#s1-w1", "#s1-w2", "#s1-w3"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, tWord);
+      tl.to("#s1-stage", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, DUR - 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

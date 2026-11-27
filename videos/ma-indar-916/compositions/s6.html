@@ -1,0 +1,119 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s6-map { position: absolute; inset: 0; }
+    #s6-ov { position: absolute; inset: 0; }
+    #s6-ov .mph { width: 48px; height: 86px; margin: -86px 0 0 -24px; }
+    #s6-ov .mph .b { border-radius: 10px; padding: 4px; }
+    #s6-ov .mph .b i { border-radius: 6px; }
+    #s6-ov .mph .b i.lit { inset: 4px; background: #FFFFFF; }
+    .s6-bub { position: absolute; left: 50%; bottom: 100px; transform: translateX(-50%); background: #FFFFFF; border: 2px solid var(--clay);
+      border-radius: 14px; padding: 8px 16px 10px; white-space: nowrap; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px;
+      color: var(--ink); direction: ltr; opacity: 0; }
+    .s6-bub::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 16px; margin-left: -8px; background: #FFF;
+      border-right: 2px solid var(--clay); border-bottom: 2px solid var(--clay); transform: rotate(45deg); }
+    .s6-bub .ex { position: absolute; top: -28px; right: -18px; font-size: 31px; padding: 4px 13px 8px; }
+    #s6-ok { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; }
+    #s6-ok .check { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border: 6px solid #FAF9F5; opacity: 0; }
+    #s6-ok .check svg { width: 64px; height: 64px; }
+    #s6-dim { position: absolute; inset: 0; background: #FAF9F5; opacity: 0; }
+    #s6-launch { position: absolute; left: 120px; right: 192px; top: 520px; text-align: center; opacity: 0; }
+    #s6-launch .d { font-weight: 700; font-size: 112px; line-height: 1.1; color: var(--ink); }
+    #s6-launch .k { margin-top: 22px; display: inline-flex; align-items: center; gap: 18px; font-weight: 700; font-size: 66px; color: var(--clay-text); }
+    #s6-launch .k::before { content: ""; width: 60px; height: 5px; border-radius: 3px; background: var(--clay); }
+    #s6-lbl { position: absolute; left: 0; top: 0; }
+    #s6-lbl .chip { font-size: 32px; transform: translate(-50%, -50%); }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div class="mi" id="s6-mi">
+      <div id="s6-map"></div>
+      <div id="s6-ov" class="over3d">
+        <div id="s6-lbl"><div class="chip clay">جماعة سيدي عياد</div></div>
+        <!-- data-ll = lon,lat; data-in = inside the commune (checked against the OSM boundary) -->
+        <div class="mph" id="s6-p1" data-ll="-4.74,32.33" data-in="1"><div class="b"><i></i><i class="lit"></i></div><div class="s6-bub">Test, Test, Test<span class="ex">مثال</span></div></div>
+        <div class="mph" id="s6-p2" data-ll="-4.57,32.39" data-in="1"><div class="b"><i></i><i class="lit"></i></div><div class="s6-bub">Test, Test, Test<span class="ex">مثال</span></div></div>
+        <div class="mph" id="s6-p3" data-ll="-4.53,32.24" data-in="1"><div class="b"><i></i><i class="lit"></i></div><div class="s6-bub">Test, Test, Test<span class="ex">مثال</span></div></div>
+        <div class="mph" id="s6-p4" data-ll="-4.86,32.36"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s6-p5" data-ll="-4.40,32.30"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s6-p6" data-ll="-4.62,32.47"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div class="mph" id="s6-p7" data-ll="-4.70,32.15"><div class="b"><i></i><i class="lit"></i></div></div>
+        <div id="s6-ok"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+      </div>
+      <div id="s6-dim" class="over3d"></div>
+      <div class="eyebrow over3d on-map" id="s6-eb">التجربة</div>
+      <div id="s6-launch" class="over3d"><div class="d">دجنبر <span class="lat">2026</span>:</div><div class="k">الانطلاقة</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s6";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      const G = window.GEO;
+      const root = document.querySelector('[data-composition-id="s6"]');
+      const map = MIMap.create(root.querySelector("#s6-map"), "s6m", { regions: true, midelt: true });
+      const SID = MIMap.SIDI_CAM;
+      map.set(SID);
+      map.relief(SID.s);
+      map.layers.regions.setAttribute("opacity", "0.9");
+      map.layers.midelt.setAttribute("opacity", "1");
+      map.layers.midelt.setAttribute("fill-opacity", "0");
+      // the alert zone: the commune outline, drawn in clay (stroke in map units: the camera holds still here)
+      const NS = "http://www.w3.org/2000/svg";
+      const zone = document.createElementNS(NS, "path");
+      zone.setAttribute("id", "s6-zone");
+      zone.setAttribute("d", G.sidi.d);
+      zone.setAttribute("fill", "rgba(217,119,87,0.18)");
+      zone.setAttribute("fill-opacity", "0");
+      zone.setAttribute("stroke", "#D97757");
+      zone.setAttribute("stroke-width", (5 / SID.s).toFixed(4));
+      zone.setAttribute("stroke-linejoin", "round");
+      zone.setAttribute("pathLength", "1000");
+      zone.setAttribute("stroke-dasharray", "1000 1100");
+      zone.setAttribute("stroke-dashoffset", "1000");
+      map.cam.appendChild(zone);
+
+      const sidi = G.sidi.c;
+      const place = (e, lon, lat, scale) => {
+        const p = MIMap.ll(lon, lat), q = map.project(p[0], p[1]);
+        e.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px) scale(${(scale * q.k).toFixed(3)})`;
+      };
+      root.querySelectorAll("#s6-ov .mph").forEach((e) => {
+        const [lo, la] = e.dataset.ll.split(",").map(Number);
+        place(e, lo, la, 1);
+      });
+      const lb = map.project(sidi[0], G.sidi.bbox[1] - 1.2);
+      root.querySelector("#s6-lbl").style.transform = `translate(${lb.x}px, ${lb.y}px)`;
+      const ok = map.project(sidi[0], sidi[1]);
+      root.querySelector("#s6-ok").style.transform = `translate(${ok.x}px, ${ok.y + 40}px)`;
+
+      // the message goes only to the phones inside the zone
+      const tZ = P("s6p1").s;
+      tl.to("#s6-lbl", { opacity: 0, duration: 0.2, ease: "power2.in" }, tZ + 0.6);
+      tl.fromTo(zone, { attr: { "stroke-dashoffset": 1000 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.3, ease: "power2.inOut" }, tZ);
+      tl.fromTo(zone, { attr: { "fill-opacity": 0 } }, { attr: { "fill-opacity": 1 }, duration: 0.5, ease: "power2.out" }, tZ + 1.0);
+      tl.fromTo("#s6-ov .mph .b", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.05, ease: "expo.out" }, tZ + 0.2);
+      const tIn = at("s6p1", "داخل", 2.4) - 0.1;
+      ["#s6-p1", "#s6-p2", "#s6-p3"].forEach((p, i) => {
+        tl.fromTo(p + " .lit", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, tIn + i * 0.12);
+        tl.fromTo(p + " .s6-bub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, tIn + 0.05 + i * 0.12);
+      });
+      // the test worked
+      tl.fromTo("#s6-ok .check", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, at("s6p2", "نجحات", 1.2) - 0.1);
+      // official launch
+      const tL = P("s6p3").s - 0.05;
+      tl.to("#s6-dim", { opacity: 0.8, duration: 0.45, ease: "power2.inOut" }, tL);
+      tl.to("#s6-ov", { opacity: 0, duration: 0.35, ease: "power2.in" }, tL);
+      tl.fromTo("#s6-launch", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, at("s6p3", "دجنبر", 1.0) - 0.08);
+      tl.to("#s6-mi", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, DUR - 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

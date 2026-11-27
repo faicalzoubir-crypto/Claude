@@ -1,0 +1,78 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s7-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s7-pA { left: 120px; top: 900px; height: 520px; }
+    #s7-pA .scr .on { opacity: 1; }
+    .s7-op { position: absolute; font-family: "Inter", sans-serif; direction: ltr; justify-content: center; }
+    #s7-opA { left: 120px; width: 300px; top: 832px; }
+    #s7-opB { left: 356px; width: 256px; top: 612px; }
+    .s7-ns { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-family: "Inter", sans-serif; direction: ltr; }
+    .s7-ns svg { width: 92px; height: 70px; }
+    .s7-ns div { margin-top: 14px; font-weight: 700; font-size: 31px; color: var(--ink); }
+    #s7-ant { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s7-q { position: absolute; left: 470px; top: 930px; width: 190px; text-align: center; font-weight: 700; font-size: 210px; line-height: 1; color: var(--clay); }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div class="mi" id="s7-mi">
+      <img id="s7-bg" src="assets/village.svg" alt="" />
+      <svg id="s7-ant" viewBox="0 0 1080 1920">
+        <g id="s7-waves"><g transform="translate(-730 248)">
+          <path d="M1540 352 a70 70 0 0 1 0 110 M1440 352 a70 70 0 0 0 0 110" fill="none" stroke="#D97757" stroke-width="5" stroke-linecap="round" />
+          <path d="M1570 322 a110 110 0 0 1 0 170 M1410 322 a110 110 0 0 0 0 170" fill="none" stroke="#D97757" stroke-width="5" stroke-linecap="round" opacity="0.6" />
+        </g></g>
+        <g id="s7-mast"><g transform="translate(-730 248)">
+          <path class="st" d="M1448 620 L1484 400 M1532 620 L1496 400 M1458 560 L1522 560 M1466 500 L1514 500 M1474 450 L1506 450 M1458 560 L1514 500 L1474 450" stroke-width="6" />
+          <path class="st" d="M1420 620 H1560" stroke-width="6" />
+          <circle cx="1490" cy="392" r="14" class="fc" />
+        </g></g>
+      </svg>
+      <div class="chip s7-op" id="s7-opB">Opérateur B</div>
+      <div class="chip s7-op" id="s7-opA">Opérateur A</div>
+      <div class="phone" id="s7-pA">
+        <div class="scr">
+          <div class="on"></div>
+          <div class="notch"></div>
+          <div class="sbar">
+            <svg viewBox="0 0 34 20"><rect x="1" y="13" width="5" height="6" rx="1" fill="#C9C5BA" /><rect x="9" y="9" width="5" height="10" rx="1" fill="#C9C5BA" /><rect x="17" y="5" width="5" height="14" rx="1" fill="#C9C5BA" /><rect x="25" y="1" width="5" height="18" rx="1" fill="#C9C5BA" /></svg>
+            <svg viewBox="0 0 34 20"><rect x="4" y="4" width="24" height="12" rx="3" fill="none" stroke="#6B6A64" stroke-width="2" /><rect x="7" y="7" width="14" height="6" rx="1" fill="#6B6A64" /></svg>
+          </div>
+          <div class="s7-ns" id="s7-ns">
+            <svg viewBox="0 0 46 35"><rect x="2" y="25" width="7" height="8" rx="1.5" fill="#C9C5BA" /><rect x="12" y="19" width="7" height="14" rx="1.5" fill="#C9C5BA" /><rect x="22" y="12" width="7" height="21" rx="1.5" fill="#C9C5BA" /><rect x="32" y="4" width="7" height="29" rx="1.5" fill="#C9C5BA" /><path d="M28 3 L44 19 M44 3 L28 19" stroke="#C8372D" stroke-width="3.6" stroke-linecap="round" /></svg>
+            <div>Pas de service</div>
+          </div>
+        </div>
+      </div>
+      <div id="s7-q">؟</div>
+      <div class="eyebrow" id="s7-eb">المشكل</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s7";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      // the village: a generic mountain hamlet
+      tl.fromTo("#s7-bg", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo("#s7-eb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.2);
+      // your phone: operator A, no service
+      const tPh = at("s7p1", "فدوار", 0.8) - 0.15;
+      tl.fromTo("#s7-pA", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, tPh);
+      tl.fromTo("#s7-opA", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, tPh + 0.15);
+      tl.fromTo("#s7-ns", { opacity: 0 }, { opacity: 1, duration: 0.25 }, at("s7p1", "الريزو", 2.4) - 0.1);
+      // right next to it, operator B's mast
+      const tB = at("s7p1", "الشركة", 3.0) - 0.1;
+      tl.fromTo("#s7-mast", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, tB);
+      tl.fromTo("#s7-opB", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, tB + 0.15);
+      tl.fromTo("#s7-waves", { opacity: 0 }, { opacity: 1, duration: 0.3 }, tB + 0.35);
+      // the question
+      tl.fromTo("#s7-q", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, at("s7p1", "ديالك", 3.8) + 0.05);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

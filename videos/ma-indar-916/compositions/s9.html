@@ -1,0 +1,97 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s9-pz { position: absolute; inset: 0; }
+    #s9-pz svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .s9-t { position: absolute; left: 220px; width: 640px; text-align: center; font-weight: 700; font-size: 54px; line-height: 1; unicode-bidi: plaintext; }
+    #s9-tT { top: 652px; color: var(--ink); }
+    #s9-tB { top: 900px; left: 220px; width: 560px; color: #FAF9F5; }
+    .s9-t .lat { font-weight: 700; }
+    #s9-tT em { font-style: normal; color: var(--clay-text); }
+    #s9-tB em { font-style: normal; color: #F0B49C; }
+    #s9-v { position: absolute; inset: 0; opacity: 0; }
+    #s9-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s9-pA { left: 120px; top: 900px; height: 520px; }
+    #s9-pA .scr .on { opacity: 1; }
+    #s9-art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s9-ntf { top: 74px; }
+    #s9-ntf .ttl { font-size: 28px; }
+    #s9-ntf .ex { font-size: 29px; top: -22px; }
+    .s9-op { position: absolute; font-family: "Inter", sans-serif; direction: ltr; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1080" data-height="1920">
+    <div class="mi" id="s9-mi">
+      <div class="eyebrow" id="s9-eb">جوج إعلانات</div>
+      <div id="s9-pz">
+        <svg viewBox="0 0 1080 1920">
+          <path id="s9-B" d="M220 800 H494 C 494 828 512 846 540 846 C 568 846 586 828 586 800 H860 V1040 H220 Z" fill="#141413" />
+          <path id="s9-T" d="M220 560 H860 V800 H586 C 586 828 568 846 540 846 C 512 846 494 828 494 800 H220 Z" fill="#FFFFFF" stroke="#D97757" stroke-width="5" stroke-linejoin="round" />
+        </svg>
+        <div class="s9-t" id="s9-tT"><span class="lat">MA-INDAR</span> = <em>الرسالة</em></div>
+        <div class="s9-t" id="s9-tB"><span class="lat">Roaming</span> = <em>الطريق</em></div>
+      </div>
+      <div id="s9-v">
+        <img id="s9-bg" src="assets/village.svg" alt="" />
+        <svg id="s9-art" viewBox="0 0 1080 1920">
+          <path id="s9-link" d="M425 985 C 520 900 640 760 748 652" fill="none" stroke="#D97757" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22" />
+          <g transform="translate(-730 248)">
+            <path class="st" d="M1448 620 L1484 400 M1532 620 L1496 400 M1458 560 L1522 560 M1466 500 L1514 500 M1474 450 L1506 450 M1458 560 L1514 500 L1474 450" stroke-width="6" />
+            <path class="st" d="M1420 620 H1560" stroke-width="6" />
+            <circle cx="1490" cy="392" r="14" class="fc" />
+          </g>
+          <circle id="s9-w1" cx="760" cy="640" r="20" fill="none" stroke="#C8372D" stroke-width="5" opacity="0" />
+          <circle id="s9-w2" cx="760" cy="640" r="20" fill="none" stroke="#C8372D" stroke-width="5" opacity="0" />
+        </svg>
+        <div class="chip s9-op" style="left: 356px; width: 256px; top: 612px">Opérateur B</div>
+        <div class="chip s9-op" style="left: 120px; width: 300px; top: 832px">Opérateur A</div>
+        <div class="phone" id="s9-pA">
+          <div class="scr">
+            <div class="on"></div>
+            <div class="notch"></div>
+            <div class="ntf" id="s9-ntf">
+              <div class="ex">مثال</div>
+              <div class="top"><svg viewBox="0 0 24 24"><path d="M12 2.5 L22.5 20.5 H1.5 Z" fill="#C8372D" stroke="#C8372D" stroke-width="1.5" stroke-linejoin="round" /><rect x="11" y="8.5" width="2" height="6.5" rx="1" fill="#FFF" /><circle cx="12" cy="17.6" r="1.25" fill="#FFF" /></svg></div>
+              <div class="ttl">MA-INDAR – Alerte danger probable</div>
+              <div class="bars"><i style="width: 100%"></i><i style="width: 80%"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s9";
+      const tl = gsap.timeline({ paused: true });
+      const C = window.CUES, SC = C.scenes[ID];
+      const DUR = SC.end - SC.start;
+      const P = (id) => ({ s: C.phrases[id].start - SC.start, e: C.phrases[id].end - SC.start });
+      const at = (pid, needle, fb = 0) => {
+        const w = C.phrases[pid].words.find((x) => x.text.includes(needle));
+        return (w ? w.start : C.phrases[pid].start + fb) - SC.start;
+      };
+      tl.fromTo("#s9-eb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
+      // the message piece, then the road piece, still apart
+      const tT = P("s9p1").s, tB = at("s9p1", "والرومينغ", 1.5) - 0.1;
+      tl.fromTo(["#s9-T", "#s9-tT"], { opacity: 0, y: -300 }, { opacity: 1, y: -100, duration: 0.6, ease: "expo.out" }, tT);
+      tl.fromTo(["#s9-B", "#s9-tB"], { opacity: 0, y: 300 }, { opacity: 1, y: 100, duration: 0.6, ease: "expo.out" }, tB);
+      // two separate announcements... that complete each other: the pieces lock
+      const tLock = at("s9p2", "كيكمّلو", 1.8) - 0.15;
+      tl.to(["#s9-T", "#s9-tT", "#s9-B", "#s9-tB"], { y: 0, duration: 0.5, ease: "power3.inOut" }, tLock);
+      tl.fromTo("#s9-pz", { scale: 1 }, { scale: 1.03, duration: 0.12, ease: "power2.out", immediateRender: false }, tLock + 0.5);
+      tl.to("#s9-pz", { scale: 1, duration: 0.3, ease: "power2.out" }, tLock + 0.62);
+      // and the village receives the alert, through operator B's mast
+      const tV = Math.min(P("s9p2").e + 0.05, DUR - 1.6);
+      tl.to("#s9-pz", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, tV);
+      tl.fromTo("#s9-v", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, tV + 0.1);
+      tl.fromTo("#s9-link", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": 120 }, duration: DUR - tV, ease: "none", immediateRender: false }, tV);
+      ["#s9-w1", "#s9-w2"].forEach((w, i) => {
+        tl.fromTo(w, { attr: { r: 20 }, opacity: 0.8 }, { attr: { r: 150 }, opacity: 0, duration: 0.8, ease: "power2.out", immediateRender: false }, tV + 0.2 + i * 0.3);
+      });
+      tl.fromTo("#s9-ntf", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, tV + 0.45);
+      tl.to("#s9-mi", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, DUR - 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
