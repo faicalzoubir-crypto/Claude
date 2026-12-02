@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60.417" data-width="1080" data-height="1920">
+      <div id="s1" class="clip" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0.0" data-duration="4.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s2" class="clip" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="4.0" data-duration="4.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s3" class="clip" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="8.0" data-duration="1.6" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s4" class="clip" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="9.6" data-duration="1.4" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s5" class="clip" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="11.0" data-duration="6.0" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s6" class="clip" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="17.0" data-duration="1.2" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s7" class="clip" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="18.2" data-duration="1.8" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s8" class="clip" data-composition-id="s8" data-composition-src="compositions/s8.html" data-start="20.0" data-duration="2.0" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <video id="promo" class="clip" src="source/Promo_erreur_ln_cahier.mp4" data-start="22.0" data-media-start="11.55"
+             data-duration="38.417" data-track-index="10" data-has-audio="true" data-fade-in="0.25" playsinline
+             style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:contain;z-index:20"></video>
+      <div id="flashout" class="clip" data-start="22.0" data-duration="0.6" data-track-index="11" style="position:absolute;inset:0;z-index:30">
+        <div id="flashout-fill" style="position:absolute;inset:0;background:#fff"></div>
+      </div>
+      <audio id="room" class="clip" src="assets/sfx/room.wav" data-start="0" data-duration="22.0" data-track-index="20" data-volume="1"></audio>
+      <audio id="pencil" class="clip" src="assets/sfx/pencil.wav" data-start="0" data-duration="22.0" data-track-index="21" data-volume="1"></audio>
+      <audio id="swipe1" class="clip" src="assets/sfx/swipe-1.wav" data-start="11.325" data-duration="0.7" data-track-index="22" data-volume="0.22"></audio>
+      <audio id="swipe2" class="clip" src="assets/sfx/swipe-2.mp3" data-start="12.138" data-duration="0.57" data-track-index="22" data-volume="0.2"></audio>
+      <audio id="swipe3" class="clip" src="assets/sfx/swipe-1.wav" data-start="12.525" data-duration="0.7" data-track-index="24" data-volume="0.18"></audio>
+      <audio id="swipe4" class="clip" src="assets/sfx/swipe-2.mp3" data-start="13.338" data-duration="0.57" data-track-index="23" data-volume="0.16"></audio>
+      <audio id="flashwhoosh" class="clip" src="assets/sfx/whoosh-flash.mp3" data-start="20.97" data-media-start="1.5" data-duration="1.9" data-track-index="25" data-volume="0.5" data-fade-out="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#flashout-fill", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, 22.0 + 0.04);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
