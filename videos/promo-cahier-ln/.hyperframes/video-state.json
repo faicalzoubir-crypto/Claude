@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "2d14062d-9d92-41a6-b927-f51ee87209da",
-  "currentRevision": "1c097fa2-bb86-44dd-9138-148124abaffd",
+  "currentRevision": "aa6d065a-92e4-49c1-8113-6e6827d7b0d2",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -89,8 +89,8 @@
       "content": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "c7e358031997dc828032450da1cfad402d63c419ecbe44b4cbd8744b64490baf",
-      "content": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/c7/c7e358031997dc828032450da1cfad402d63c419ecbe44b4cbd8744b64490baf"
+      "hash": "86579e30640760ca249e4a2a853cdd5e3eaf2da518152f30300ab00e264dc32c",
+      "content": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/86/86579e30640760ca249e4a2a853cdd5e3eaf2da518152f30300ab00e264dc32c"
     },
     "meta.json": {
       "hash": "5d7788f5e2589a4e1f97c7a57ea1bfec66bbcb70e5e1b979eb60e11e4cb05a11",
@@ -105,8 +105,8 @@
       "content": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/f1/f16cec57c5327b343f72f7289a48440550d0a09c0819744aa1e99d78a5e14d68"
     },
     "tools/build.py": {
-      "hash": "c087d9ac211292834eaa2c46af3fd656685ca3b47c947e26e3d57d22dfc65f34",
-      "content": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/c0/c087d9ac211292834eaa2c46af3fd656685ca3b47c947e26e3d57d22dfc65f34"
+      "hash": "b5be533a2ec9c2520251c8b97c38ca4b5b3247ecd47ea24e8cce4f44bd48f8ef",
+      "content": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/b5/b5be533a2ec9c2520251c8b97c38ca4b5b3247ecd47ea24e8cce4f44bd48f8ef"
     },
     "tools/parts.py": {
       "hash": "b8e75055d58d819f895917eaef1a46cd349cd1d96f1daafacea6d4853697d4f6",
@@ -694,6 +694,25 @@
           "after": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/2b/2bdbe29975a2187485c20354087d370ba3c92860e2172f972f62e0f36b32aee1"
         }
       }
+    },
+    "aa6d065a-92e4-49c1-8113-6e6827d7b0d2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796211268558,
+      "endedAt": 1796211270566,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/c7/c7e358031997dc828032450da1cfad402d63c419ecbe44b4cbd8744b64490baf",
+          "after": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/86/86579e30640760ca249e4a2a853cdd5e3eaf2da518152f30300ab00e264dc32c"
+        },
+        "tools/build.py": {
+          "before": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/c0/c087d9ac211292834eaa2c46af3fd656685ca3b47c947e26e3d57d22dfc65f34",
+          "after": "/root/.cache/hyperframes/history/2d14062d-9d92-41a6-b927-f51ee87209da/blobs/b5/b5be533a2ec9c2520251c8b97c38ca4b5b3247ecd47ea24e8cce4f44bd48f8ef"
+        }
+      }
     }
   },
   "checks": {
@@ -932,5 +951,16 @@
       ]
     },
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "61995385-da27-4fea-b33c-f347ce1caed6",
+      "completedAt": 1796211225590,
+      "output": "/home/user/Claude/videos/promo-cahier-ln/livrables/draft.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }

@@ -3,3 +3,5 @@
 renders/
 .hyperframes/render-outputs.json
 .hyperframes/*-lock/
+livrables/work-*/
+livrables/.*hf-transaction*/
