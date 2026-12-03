@@ -1,6 +1,7 @@
 # Higgsfield version: what was generated
 
-58 credits in total: 11 keyframes (GPT Image 2.6, high, 2K, 2 credits each) and 6 clips (MiniMax Hailuo, 768p, 6 s).
+58 credits for the film: 11 keyframes (GPT Image 2.6, high, 2K, 2 credits each) and 6 clips (MiniMax Hailuo, 768p, 6 s).
+The Darija voice-over added 3.5 credits (14 lines plus a 3-engine test).
 The real page 137 is not generated: `tools/hf_screens.py` renders it from the HTML of the
 illustrated version, and those renders are given to the image model as references.
 
@@ -38,3 +39,29 @@ is now either top-down from her side (text facing her, right hand from the botto
 or shows her face without readable text.
 
 Shot 6 (push into the tablet + white flash) is not generated: `tools/hf_edit.py` builds it from `keys/k4b.jpg`.
+
+## Voice lines (`voice/`)
+
+`text2speech_v2`, variant `minimax`, preset voices Yara (`fd25dc29-6495-5df3-9332-26bb58fdd575`) and
+Marcus (`6f98d3dd-324f-4845-8c28-c1d1647a06cd`). About 0.25 credits per line.
+
+| File | Job | Voice | Text |
+|---|---|---|---|
+| raw_v1 | 257f50e7 | Yara | تلاتة د الليل... بقا ليا غير هاد التمرين. |
+| raw_v2 | 5f4c4ce4 | Yara | لوغاريتم إكس مربع... كيولي جوج لوغاريتم إكس. |
+| raw_v3 | 1c57fb74 | Yara | تسنا... واش متأكدة؟ |
+| raw_v4 | 9b1f936a | Yara | نشوف فالكاهي... صفحة مية و سبعة و تلاتين. |
+| raw_v5 | 8613e0a0 | Yara | آه! هنا المربع على اللوغاريتم، ماشي على إكس. |
+| raw_p1 | 92941464 | Marcus | هادي هي القاعدة الصحيحة... و كل قاعدة مشروحة فالكاهي. |
+| raw_p2 | c58a927c | Marcus | كاهي التلميذ... رياضيات، تانية باكالوريا. |
+| raw_p3 | 11591f15 | Marcus | سبعة د الفصول، ميتين و سبعين صفحة، و فهرس مفصل. |
+| raw_p4 | fc882bc4 | Marcus | من الاشتقاق... حتى للأعداد العقدية. |
+| raw_p5 | 3a7ff106 | Marcus | كل درس خطوة بخطوة: تعريف، أمثلة، و حلول مفصلة. |
+| raw_p6 | 9707007e | Marcus | و تمارين مصححة... كل حل مشروح مرحلة بمرحلة. |
+| raw_p7 | 74355a34 | Marcus | باش تفهم... ماشي غير تحفظ. |
+| raw_p8 | 3e5a715a | Marcus | السيمستر الأول كامل، فكاهي واحد. |
+| raw_p9 | 42588cc0 | Marcus | حجز النسخة ديالك دابا... الباك كيتوجد من اليوم. |
+
+Engine test on one Darija line, checked by transcribing it back with Whisper: MiniMax came back almost word for word;
+ElevenLabs was intelligible but slow, with long pauses; Seed Audio was read with an English accent.
+`raw_v2` says a stray syllable after the last « إكس »; `lines.json` cuts it at 5.1 s.

@@ -1,0 +1,16 @@
+[
+ {"id": "v1", "at": 0.4, "tempo": 1.05, "cap": 0.2, "who": "elle", "text": "تلاتة د الليل... بقا ليا غير هاد التمرين.", "fr": "Trois heures du matin... il me reste juste cet exercice."},
+ {"id": "v2", "at": 4.1, "tempo": 1.12, "cap": 0.22, "cut": 5.1, "who": "elle", "text": "لوغاريتم إكس مربع... كيولي جوج لوغاريتم إكس.", "fr": "ln x au carré... ça devient 2 ln x."},
+ {"id": "v3", "at": 8.6, "tempo": 1.0, "cap": 0.3, "who": "elle", "text": "تسنا... واش متأكدة؟", "fr": "Attends... je suis sûre ?"},
+ {"id": "v4", "at": 10.8, "tempo": 1.0, "cap": 0.25, "who": "elle", "text": "نشوف فالكاهي... صفحة مية و سبعة و تلاتين.", "fr": "Je regarde dans le cahier... page 137."},
+ {"id": "v5", "at": 16.4, "tempo": 1.0, "cap": 0.22, "who": "elle", "text": "آه! هنا المربع على اللوغاريتم، ماشي على إكس.", "fr": "Ah ! Ici le carré porte sur le ln, pas sur x."},
+ {"id": "p1", "at": 22.15, "tempo": 1.15, "cap": 0.16, "who": "narr", "text": "هادي هي القاعدة الصحيحة... و كل قاعدة مشروحة فالكاهي.", "fr": "Voilà la bonne règle... et chaque règle est expliquée dans le cahier."},
+ {"id": "p2", "at": 26.95, "tempo": 1.0, "cap": 0.2, "who": "narr", "text": "كاهي التلميذ... رياضيات، تانية باكالوريا.", "fr": "Le Cahier de l'élève... Maths, 2e Bac."},
+ {"id": "p3", "at": 30.4, "tempo": 1.15, "cap": 0.16, "who": "narr", "text": "سبعة د الفصول، ميتين و سبعين صفحة، و فهرس مفصل.", "fr": "7 chapitres, 270 pages, et un sommaire détaillé."},
+ {"id": "p4", "at": 35.7, "tempo": 1.0, "cap": 0.18, "who": "narr", "text": "من الاشتقاق... حتى للأعداد العقدية.", "fr": "De la dérivation... jusqu'aux nombres complexes."},
+ {"id": "p5", "at": 38.95, "tempo": 1.0, "cap": 0.18, "who": "narr", "text": "كل درس خطوة بخطوة: تعريف، أمثلة، و حلول مفصلة.", "fr": "Chaque leçon pas à pas : définition, exemples et solutions détaillées."},
+ {"id": "p6", "at": 45.0, "tempo": 1.0, "cap": 0.2, "who": "narr", "text": "و تمارين مصححة... كل حل مشروح مرحلة بمرحلة.", "fr": "Et des exercices corrigés... chaque solution expliquée étape par étape."},
+ {"id": "p7", "at": 49.95, "tempo": 1.0, "cap": 0.2, "who": "narr", "text": "باش تفهم... ماشي غير تحفظ.", "fr": "Pour comprendre... pas seulement apprendre par cœur."},
+ {"id": "p8", "at": 53.2, "tempo": 1.15, "cap": 0.12, "who": "narr", "text": "السيمستر الأول كامل، فكاهي واحد.", "fr": "Tout le semestre 1, dans un seul cahier."},
+ {"id": "p9", "at": 56.7, "tempo": 1.15, "cap": 0.16, "who": "narr", "text": "حجز النسخة ديالك دابا... الباك كيتوجد من اليوم.", "fr": "Réserve ton exemplaire maintenant... le Bac se prépare dès aujourd'hui."}
+]

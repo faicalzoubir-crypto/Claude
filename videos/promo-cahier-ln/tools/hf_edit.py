@@ -5,6 +5,10 @@ Run (from the project folder):
 Inputs : hf/shots/shot1-4, shot5a, shot5b .mp4 (Hailuo, 768x1358, 24 fps), hf/keys/k4b.jpg,
          assets/sfx/*, source/Promo_erreur_ln_cahier.mp4
 Output : livrables/Promo_erreur_ln_higgsfield.mp4 (1080x1920, 30 fps, -14 LUFS)
+
+  python3 tools/hf_edit.py --mix-only --darija
+adds the Darija voice-over (hf/work/vo.wav, built by tools/hf_voice.py), ducks everything else
+under it, and writes livrables/Promo_erreur_ln_higgsfield_darija.mp4 instead.
 """
 import json
 import pathlib
@@ -23,6 +27,8 @@ SR = 48000
 INTRO = 22.0
 SPLICE = 11.55          # promo cut point, just before « La bonne règle »
 OUT = ROOT / "livrables" / "Promo_erreur_ln_higgsfield.mp4"
+OUT_DARIJA = ROOT / "livrables" / "Promo_erreur_ln_higgsfield_darija.mp4"
+VO_GAIN_DB = 8.0        # voice lines sit at -17 LUFS in vo.wav; with the duck below, 6-10 dB clear of the music
 
 # (file, src_in, src_out, out_duration) -> placed back to back from 0 s
 SHOTS = [
@@ -153,7 +159,7 @@ def write_wav(path, x):
         w.writeframes(np.stack([pcm, pcm], 1).reshape(-1).tobytes())
 
 
-def master():
+def master(voice=False):
     write_wav(WORK / "pencil.wav", pencil_track())
     sfx = ROOT / "assets" / "sfx"
     src = ROOT / "source" / "Promo_erreur_ln_cahier.mp4"
@@ -164,6 +170,8 @@ def master():
     for f, _, _ in swipes:
         ins += ["-i", str(sfx / f)]
     ins += ["-ss", "1.5", "-t", "1.9", "-i", str(sfx / "whoosh-flash.mp3")]
+    if voice:
+        ins += ["-i", str(WORK / "vo.wav")]                            # input 9
     a = []
     a.append("[2:a]volume=2.8,atrim=0:22[room]")
     a.append("[3:a]volume=1.25[pen]")
@@ -174,7 +182,15 @@ def master():
     a.append(f"[8:a]volume=0.7,afade=t=out:st=1.3:d=0.6,aresample={SR},adelay={ms}|{ms}[wh]")
     ms = int(INTRO * 1000)
     a.append(f"[1:a]aresample={SR},afade=t=in:st=0:d=0.25,adelay={ms}|{ms}[pro]")
-    a.append("[room][pen][sw0][sw1][sw2][sw3][wh][pro]amix=inputs=8:normalize=0:duration=longest[mix]")
+    if voice:
+        a.append("[room][pen][sw0][sw1][sw2][sw3][wh][pro]amix=inputs=8:normalize=0:duration=longest[bed]")
+        a.append(f"[9:a]highpass=f=80,acompressor=threshold=-24dB:ratio=2.5:attack=8:release=150,"
+                 f"volume={VO_GAIN_DB}dB,asplit=2[vo][vosc]")
+        # duck music and effects about 11 dB while she or the narrator speaks
+        a.append("[bed][vosc]sidechaincompress=threshold=0.03:ratio=3:attack=25:release=450:knee=4[duck]")
+        a.append("[duck][vo]amix=inputs=2:normalize=0:duration=first[mix]")
+    else:
+        a.append("[room][pen][sw0][sw1][sw2][sw3][wh][pro]amix=inputs=8:normalize=0:duration=longest[mix]")
     v = (f"[1:v]fps={FPS},scale={W}:{H},setsar=1,fade=t=in:st=0:d=0.5:color=white[pv];"
          f"[0:v][pv]concat=n=2:v=1:a=0[vout]")
     agraph = ";".join(a)
@@ -189,7 +205,7 @@ def master():
     run(["ffmpeg", "-loglevel", "error", "-y", *ins, "-filter_complex",
          graph + f";[mix]{ln},aresample=192000,alimiter=limit=0.8:attack=1:release=80:level=false,aresample={SR}[aout]",
          "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
-         "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(OUT)])
+         "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(OUT_DARIJA if voice else OUT)])
 
 
 if __name__ == "__main__":
@@ -197,5 +213,6 @@ if __name__ == "__main__":
     if "--mix-only" not in sys.argv:
         shot6()
         intro_video()
-    master()
-    print("wrote", OUT)
+    darija = "--darija" in sys.argv
+    master(voice=darija)
+    print("wrote", OUT_DARIJA if darija else OUT)

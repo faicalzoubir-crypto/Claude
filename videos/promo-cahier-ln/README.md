@@ -52,3 +52,34 @@ Job IDs, prompts and costs are in `hf/JOBS.md`.
 python3 tools/hf_screens.py && node tools/hf_screens.cjs   # real page renders used as references
 python3 tools/hf_edit.py                                   # cut, push-in, sound, mastering
 ```
+
+### Darija voice-over
+
+`livrables/Promo_erreur_ln_higgsfield_darija.mp4`: the same film with a Moroccan Darija voice. In the intro you hear
+her inner voice (MiniMax TTS, voice « Yara »); over the promo, a narrator (MiniMax, « Marcus »). The music and
+effects duck about 11 dB under the voice. -14 LUFS.
+
+| Start | Voice | Darija | Meaning |
+|---|---|---|---|
+| 0.40 s | elle | تلاتة د الليل... بقا ليا غير هاد التمرين. | Trois heures du matin... il me reste juste cet exercice. |
+| 4.10 s | elle | لوغاريتم إكس مربع... كيولي جوج لوغاريتم إكس. | ln x au carré... ça devient 2 ln x. |
+| 8.60 s | elle | تسنا... واش متأكدة؟ | Attends... je suis sûre ? |
+| 10.80 s | elle | نشوف فالكاهي... صفحة مية و سبعة و تلاتين. | Je regarde dans le cahier... page 137. |
+| 16.40 s | elle | آه! هنا المربع على اللوغاريتم، ماشي على إكس. | Ah ! Ici le carré porte sur le ln, pas sur x. |
+| 22.15 s | narrateur | هادي هي القاعدة الصحيحة... و كل قاعدة مشروحة فالكاهي. | Voilà la bonne règle... et chaque règle est expliquée dans le cahier. |
+| 26.95 s | narrateur | كاهي التلميذ... رياضيات، تانية باكالوريا. | Le Cahier de l'élève... Maths, 2e Bac. |
+| 30.40 s | narrateur | سبعة د الفصول، ميتين و سبعين صفحة، و فهرس مفصل. | 7 chapitres, 270 pages, et un sommaire détaillé. |
+| 35.70 s | narrateur | من الاشتقاق... حتى للأعداد العقدية. | De la dérivation... jusqu'aux nombres complexes. |
+| 38.95 s | narrateur | كل درس خطوة بخطوة: تعريف، أمثلة، و حلول مفصلة. | Chaque leçon pas à pas : définition, exemples et solutions détaillées. |
+| 45.00 s | narrateur | و تمارين مصححة... كل حل مشروح مرحلة بمرحلة. | Et des exercices corrigés... chaque solution expliquée étape par étape. |
+| 49.95 s | narrateur | باش تفهم... ماشي غير تحفظ. | Pour comprendre... pas seulement apprendre par cœur. |
+| 53.20 s | narrateur | السيمستر الأول كامل، فكاهي واحد. | Tout le semestre 1, dans un seul cahier. |
+| 56.70 s | narrateur | حجز النسخة ديالك دابا... الباك كيتوجد من اليوم. | Réserve ton exemplaire maintenant... le Bac se prépare dès aujourd'hui. |
+
+To change a line, edit `hf/voice/lines.json` (text, start `at`, speed-up `tempo`, pause cap `cap`) and regenerate only
+that `raw_<id>.mp3` (Higgsfield `text2speech_v2`, variant `minimax`, same voice id, about 0.3 credits). Then:
+
+```bash
+python3 tools/hf_voice.py                         # hf/work/vo.wav: trimmed, pauses shortened, levelled, placed
+python3 tools/hf_edit.py --mix-only --darija      # mix (needs hf/work/intro.mp4 from a full run)
+```
