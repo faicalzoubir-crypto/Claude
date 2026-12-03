@@ -5,3 +5,4 @@ renders/
 .hyperframes/*-lock/
 livrables/work-*/
 livrables/.*hf-transaction*/
+hf/work/

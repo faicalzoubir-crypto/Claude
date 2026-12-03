@@ -31,3 +31,24 @@ npx hyperframes render -o livrables/draft.mp4
 
 `measure.cjs` exists because the render mounts scenes hidden, so text positions (for the pencil
 and the zoom) are measured once with Playwright and stored in `tools/pos.json`.
+
+## Photoreal version (Higgsfield)
+
+`livrables/Promo_erreur_ln_higgsfield.mp4`: the same 22 s story filmed photoreal (keyframes from
+GPT Image 2.6, animated with MiniMax Hailuo), then the same promo tail. 60.4 s, -14 LUFS.
+Job IDs, prompts and costs are in `hf/JOBS.md`.
+
+| Time | Shot |
+|---|---|
+| 0–4 s | Medium shot, push-in, she writes under the lamp |
+| 4–8 s | Top-down: her right hand writes = x + (1 − 2 ln x)/x |
+| 8–10.5 s | Close-up: she frowns at the correction sheet |
+| 10.5–16.3 s | Over the shoulder: fast swipe to page 137, « Propriété », pinch zoom |
+| 16.3–17.4 s | Close-up: it clicks, she smiles |
+| 17.4–20 s | Top-down: she crosses out 2 ln x and writes (ln x)² ≠ 2 ln x |
+| 20–22 s | Push into the screen on ln(aʳ) = r ln(a), white flash |
+
+```bash
+python3 tools/hf_screens.py && node tools/hf_screens.cjs   # real page renders used as references
+python3 tools/hf_edit.py                                   # cut, push-in, sound, mastering
+```

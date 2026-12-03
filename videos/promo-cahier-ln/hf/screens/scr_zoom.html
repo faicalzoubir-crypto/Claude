@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+
+    @font-face { font-family: "Caveat"; src: url("../../assets/fonts/Caveat-Bold.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "DejaVu Sans"; src: url("../../assets/fonts/DejaVuSans.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "DejaVu Sans"; src: url("../../assets/fonts/DejaVuSans-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-Medium.woff2") format("woff2"); font-weight: 500; }
+
+html, body { margin: 0; background: #000; }
+
+    #s5-dev { position: absolute; left: 150px; top: 330px; width: 780px; height: 1200px; border-radius: 48px;
+      background: linear-gradient(135deg, #2A2F38, #0F1217 60%); box-shadow: 0 50px 90px rgba(0,0,0,0.6), inset 0 0 0 3px #3A404B; }
+    #s5-scr { position: absolute; left: 26px; top: 26px; width: 728px; height: 1148px; border-radius: 22px; overflow: hidden; background: #3B414D; }
+    #s5-bar { position: absolute; left: 0; top: 0; width: 728px; height: 64px; background: #1C2029; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; z-index: 3;
+      font: 500 22px/1 "Inter", sans-serif; color: #E6E9EF; }
+    #s5-pill .pn { grid-area: 1 / 1; opacity: 0; }
+    #s5-pill { display: inline-grid; background: #F2B506; color: #132947; font: 700 20px/1 "DejaVu Sans", sans-serif; padding: 8px 16px; border-radius: 999px; }
+    #s5-view { position: absolute; left: 0; top: 64px; width: 728px; height: 1084px; overflow: hidden; }
+    #s5-zoom { position: absolute; left: 0; top: 0; width: 728px; height: 1084px; }
+    #s5-strip { position: absolute; left: 0; top: 0; width: 728px; filter: url(#s5-vblur); }
+    .pg, .pg * { box-sizing: border-box; }
+    .pg { position: relative; width: 728px; height: 1030px; margin-bottom: 14px; background: #fff; overflow: hidden; }
+    .pg img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .p137 { padding: 30px 34px 0; font: 400 14.5px/1.55 "DejaVu Sans", sans-serif; color: #1D2230; }
+    .p137 i { font-style: italic; }
+    .p137 .hdr { display: flex; justify-content: space-between; font: 700 11.5px/1 "DejaVu Sans", sans-serif; color: #132947; padding-bottom: 7px; border-bottom: 2px solid #F2B506; margin-bottom: 26px; }
+    .p137 .tab { display: inline-block; font: 700 14px/1 "DejaVu Sans", sans-serif; padding: 7px 12px 6px; border-radius: 6px 6px 0 0; margin-left: 8px; }
+    .p137 .ty { background: #F2B506; color: #132947; }
+    .p137 .tb { background: #3F6EA6; color: #fff; }
+    .p137 .sol { display: flex; gap: 10px; background: #EEF1F7; padding: 10px 12px; font-size: 12.6px; line-height: 1.6; margin-bottom: 16px; }
+    .p137 .nb { flex: none; width: 20px; height: 20px; border-radius: 4px; background: #132947; color: #fff; font: 700 12px/20px "DejaVu Sans"; text-align: center; margin-top: 2px; }
+    .p137 .ov { border-top: 1.4px solid currentColor; padding-top: 1px; }
+    .p137 .prop { border: 1.6px solid #F2B506; border-left: 6px solid #F2B506; background: #FFF6D6; padding: 12px 16px; margin-bottom: 18px; }
+    .p137 .li { padding: 3px 0 3px 6px; }
+    .p137 .lnr { position: relative; display: inline-block; padding: 0 6px; }
+    .p137 .hl { position: absolute; left: -2px; right: -2px; top: -3px; bottom: -3px; background: #F2B506; opacity: 0.5; border-radius: 4px; z-index: -1; transform-origin: left center; }
+    .p137 .lnr { isolation: isolate; }
+    .p137 .ex { border: 1.6px solid #3F6EA6; padding: 12px 16px; text-align: center; line-height: 2.4; margin-bottom: 16px; }
+    .p137 .exapp { background: #132947; color: #fff; font: 700 13px/1 "DejaVu Sans"; padding: 8px 12px; margin-bottom: 16px; }
+    .p137 .ghost i { display: block; height: 9px; margin: 13px 0; background: #E4E7EE; border-radius: 4px; }
+    .p137 .ghost i:nth-child(2n) { width: 82%; }
+    .p137 .foot { position: absolute; left: 34px; right: 34px; bottom: 26px; display: flex; justify-content: space-between; border-top: 2px solid #F2B506; padding-top: 6px; font-size: 10px; color: #6B7280; }
+    .mfr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.1; margin: 0 2px; }
+    .mfr span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 2px; }
+
+#s5-scr { position: relative; left: 0; top: 0; border-radius: 0; }
+#s5-pill .pn { opacity: 1; }
+#s5-bar { box-sizing: border-box; }
+#s5-strip { filter: none; transform-origin: 0 0; transform: translate(-50.0px, -587.7px) scale(3.0); }
+.p137 .hl { opacity: 0.5; }
+</style></head><body>
+<div id="s5-scr">
+  <div id="s5-bar"><span>Cahier_Maths_2BAC_S1_complet.pdf</span><span id="s5-pill"><span class="pn">137 / 270</span></span></div>
+  <div id="s5-view"><div id="s5-zoom"><div id="s5-strip">
+      <div id="s5-p137" class="pg p137">
+        <div class="hdr"><span><b>5</b>&nbsp;&nbsp;FONCTIONS LOGARITHMIQUES</span><span><b>I</b>&nbsp;&nbsp;Fonction Logarithme Népérien</span></div>
+        <div class="tab ty">Solution :</div>
+        <div class="sol"><span class="nb">1</span><div>
+          • <i>f</i>(<i>x</i>) = ln(ln <i>x</i>) : il faut <i>x</i> &gt; 0 et ln <i>x</i> &gt; 0, c'est-à-dire <i>x</i> &gt; 1 : <i>D</i><sub><i>f</i></sub> = ]1 ; +∞[.<br>
+          • <i>f</i>(<i>x</i>) = √<span class="ov">(<i>x</i> − 3) ln <i>x</i></span> : il faut <i>x</i> &gt; 0 et (<i>x</i> − 3) ln <i>x</i> ≥ 0. Pour 0 &lt; <i>x</i> ≤ 1 : <i>x</i> − 3 &lt; 0 et ln <i>x</i> ≤ 0,
+          donc le produit est ≥ 0 ; pour 1 &lt; <i>x</i> &lt; 3 : <i>x</i> − 3 &lt; 0 et ln <i>x</i> &gt; 0, produit &lt; 0 ; pour <i>x</i> ≥ 3 : produit ≥ 0. <i>D</i><sub><i>f</i></sub> = ]0 ; 1] ∪ [3 ; +∞[.<br>
+          • <i>f</i>(<i>x</i>) = <span class="mfr"><span>1</span><span>ln <i>x</i></span></span> : il faut <i>x</i> &gt; 0 et ln <i>x</i> ≠ 0, c'est-à-dire <i>x</i> ≠ 1 : <i>D</i><sub><i>f</i></sub> = ]0 ; 1[ ∪ ]1 ; +∞[.
+        </div></div>
+        <div class="tab ty">Propriété</div>
+        <div id="s5-prop" class="prop">Soient <i>a</i> et <i>b</i> deux réels strictement positifs et <i>r</i> ∈ ℚ<sup>*</sup>, on a :
+          <div class="li">•&nbsp;&nbsp;ln(<i>ab</i>) = ln(<i>a</i>) + ln(<i>b</i>)</div>
+          <div class="li">•&nbsp;&nbsp;<span id="s5-lnr" class="lnr"><span id="s5-hl" class="hl"></span>ln(<i>a</i><sup><i>r</i></sup>) = <i>r</i> ln(<i>a</i>)</span></div>
+          <div class="li">•&nbsp;&nbsp;ln<span class="mfr"><span>1</span><span><i>a</i></span></span> = −ln(<i>a</i>)</div>
+          <div class="li">•&nbsp;&nbsp;ln<span class="mfr"><span><i>a</i></span><span><i>b</i></span></span> = ln(<i>a</i>) − ln(<i>b</i>)</div>
+        </div>
+        <div class="tab tb">Exemple</div>
+        <div class="ex">
+          <div>ln(√8) = <span class="mfr"><span>1</span><span>2</span></span>ln(8) = <span class="mfr"><span>1</span><span>2</span></span>ln(2<sup>3</sup>) = <span class="mfr"><span>3</span><span>2</span></span>ln(2)</div>
+          <div>ln<span class="mfr"><span>3</span><span>4</span></span> + ln<span class="mfr"><span>4</span><span>3</span></span> = ln(3) − ln(4) + ln(4) − ln(3) = 0</div>
+        </div>
+        <div class="exapp">▶ Exercice d'application</div>
+        <div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="foot"><span>Cahier de l'élève · Mathématiques 2BAC PC et SVT · Semestre 1 · Mr. Faïçal</span><span>Page 137</span></div>
+      </div></div></div></div>
+</div></body></html>
