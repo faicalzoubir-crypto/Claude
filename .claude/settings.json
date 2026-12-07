@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "hibai": {
+      "source": {
+        "source": "github",
+        "repo": "HibaBenzahra/HibAi-Editing-Studio"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "hibai-studio@hibai": true
+  }
+}
