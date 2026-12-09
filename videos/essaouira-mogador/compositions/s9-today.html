@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <div id="s9-root" data-composition-id="s9" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden">
+    <div class="art" id="s9-cam"><svg id="s9-svg" viewBox="0 0 1080 1920"></svg></div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s9", A = window.ART, M = window.MOV, T = window.TXT, D = window.CUES.scenes[ID].dur;
+      const HZ = 1150, IX = 880, IY = HZ;
+      document.getElementById("s9-svg").innerHTML = `
+        ${A.sky("s9-sky", [[0, "#0D1316"], [0.42, "#1A4560"], [0.82, "#7FC0D4"], [1, "#C4E6EA"]], 0, HZ + 2)}
+        ${A.sun(220, 900, 52, "#FBE7B0")}${A.glow("s9-sg", 220, 900, 240, "#FBE7B0", 0.3)}
+        <g id="s9-clouds">${A.cloud(640, 860, 0.9, "#F4F7F6", 0.9)}${A.cloud(160, 1030, 0.6, "#F4F7F6", 0.75)}</g>
+        <g id="s9-isle">${A.island(91, IX, IY + 2, 300, 62, "#6C7A64")}<rect x="${IX - 20}" y="${IY - 70}" width="40" height="22" fill="#D8CCB4"/></g>
+        ${A.sea("s9-sea", HZ, 770, "#2F8399", "#0F2E38")}
+        <g id="s9-waves">${A.waves(19, HZ + 26, 1450, 22, "#E2F2F4", 0.24)}</g>
+        <g id="s9-boats"><g class="s9-bt">${A.boat(60, 1290, 0.62)}</g><g class="s9-bt">${A.boat(330, 1330, 0.7, { flip: true, hull: "#1F5FA8" })}</g>
+          <g class="s9-bt">${A.boat(560, 1300, 0.55, { hull: "#2A6DB5" })}</g></g>
+        <g id="s9-town">
+          ${A.medina(93, -40, 1120, 1470, 90, 200, { minaretAt: 6 })}
+          ${A.wall(-40, 1120, 1500, 1920, { fill: "#B79A74", shade: "#957B58", seed: 19 })}
+          ${A.cannon(170, 1488, 1.05, "#2A3034")}${A.cannon(520, 1488, 1.05, "#2A3034")}${A.cannon(860, 1488, 1.05, "#2A3034")}
+        </g>
+        <g id="s9-gulls">${A.gulls(97, 9, 60, 1040, 760, 1120, 0.7, 1.5, "#F4F7F6")}</g>
+        <g id="s9-badge" opacity="0"><g transform="translate(540 1680)">
+          <rect x="-230" y="-46" width="460" height="92" rx="46" fill="#0D1316" opacity="0.88" stroke="#F4A62A" stroke-width="2.5"/>
+          <text x="40" y="14" class="lbl" font-size="36" font-weight="700" fill="#E8EEEC" text-anchor="middle">تراث عالمي</text>
+          <text x="-150" y="14" class="lbl-num" font-size="38" fill="#F4A62A" text-anchor="middle">2001</text></g></g>
+        <g id="s9-ilabel" opacity="0"><path d="M${IX},${IY - 80} L${IX},${IY - 170}" stroke="#F4A62A" stroke-width="3" stroke-dasharray="4 8"/>
+          <rect x="${IX - 150}" y="${IY - 240}" width="300" height="68" rx="34" fill="#F4A62A"/>
+          <text x="${IX}" y="${IY - 194}" class="lbl" font-size="34" font-weight="700" fill="#0D1316" text-anchor="middle">جزيرة موكادور</text></g>
+        ${A.vignette("s9-v", 1600, 0.75)}`;
+      T.mount(ID, document.getElementById("s9-root"));
+      const tl = gsap.timeline({ paused: true });
+      const a1 = (li, ui) => T.at(ID, 0, li, ui), a2 = (li, ui) => T.at(ID, 1, li, ui);
+      M.drift(tl, "#s9-clouds", D, { x: 0 }, { x: -60 });
+      M.drift(tl, "#s9-waves", D, { x: 0 }, { x: 50 });
+      M.drift(tl, "#s9-gulls", D, { x: -40, y: 10 }, { x: 120, y: -30 });
+      document.querySelectorAll(".s9-bt").forEach((el, i) => M.bob(tl, el, D, 6, 1.4 + i * 0.2, 1.6));
+      // camera: a slow push on the town, then over to the island (group 2)
+      tl.fromTo("#s9-cam", { scale: 1, x: 0, y: 0, transformOrigin: "50% 60%" }, { scale: 1.04, duration: a2(0, 0) - 0.2, ease: "none" }, 0);
+      tl.to("#s9-cam", { scale: 1.32, x: -150, y: -40, duration: 1.6, ease: "power2.inOut" }, a2(0, 0) - 0.2);
+      M.pop(tl, "#s9-badge", a1(2, 4));
+      tl.to("#s9-ttl", { opacity: 0, filter: "blur(8px)", duration: 0.3 }, a2(0, 0) - 0.42);
+      tl.to("#s9-badge", { opacity: 0, duration: 0.3 }, a2(0, 0) - 0.3);
+      M.pop(tl, "#s9-ilabel", a2(1, 2));
+      T.fadeIn(tl, ID, "#s9-root");
+      T.animate(tl, ID, { keepTitle: false });
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <div id="s5-root" data-composition-id="s5" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden">
+    <div class="art" id="s5-cam"><svg id="s5-svg" viewBox="0 0 1080 1920"></svg></div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s5", A = window.ART, M = window.MOV, T = window.TXT, D = window.CUES.scenes[ID].dur;
+      const HZ = 1200;
+      // new walls, built in courses (each course rises on the second line)
+      let courses = "";
+      for (let i = 0; i < 4; i++) courses += `<g class="s5-course"><rect x="250" y="${1500 - (i + 1) * 46}" width="560" height="46" fill="${i % 2 ? "#D2BC96" : "#C8B18C"}"/>
+        <g stroke="#A48C68" stroke-width="3" opacity="0.6">${[0, 1, 2, 3, 4, 5].map((k) => `<line x1="${250 + ((k * 97 + i * 48) % 560)}" y1="${1500 - (i + 1) * 46}" x2="${250 + ((k * 97 + i * 48) % 560)}" y2="${1500 - i * 46}"/>`).join("")}</g></g>`;
+      const merlons = `<g id="s5-merlons">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<rect x="${256 + k * 62}" y="1288" width="36" height="28" fill="#C8B18C"/>`).join("")}</g>`;
+      const chips = ["آسفي", "أكادير", "الرباط"].map((n, i) => `<g class="s5-chip" transform="translate(${190 + i * 250} 0)">
+        <rect x="-105" y="736" width="210" height="64" rx="32" fill="#141D21" stroke="#26343B" stroke-width="1.5"/>
+        <text x="16" y="779" class="lbl" font-size="31" fill="#93A4A7" text-anchor="middle">${n}</text>
+        <g class="s5-x"><path d="M-78,754 L-54,778 M-54,754 L-78,778" stroke="#F25C54" stroke-width="6" stroke-linecap="round"/></g></g>`).join("");
+      document.getElementById("s5-svg").innerHTML = `
+        ${A.sky("s5-sky", [[0, "#0D1316"], [0.45, "#2A2736"], [0.8, "#B47A55"], [1, "#EFC08A"]], 0, HZ + 2)}
+        ${A.glow("s5-glow", 300, 1180, 420, "#F4A62A", 0.35)}${A.sun(300, 1170, 56, "#F7C66A")}
+        <g id="s5-clouds">${A.cloud(780, 900, 0.9, "#D99B72", 0.6)}</g>
+        ${A.island(51, 140, HZ, 240, 40, "#5A4048")}
+        ${A.sea("s5-sea", HZ, 220, "#9E6E62", "#4A4652")}
+        <g id="s5-ship" opacity="0"><g id="s5-shipb">${A.brig(0, 0, 0.55, "#3B5BA5")}</g></g>
+        ${A.dunes(1380, "#C99A6A", 36, 6)}
+        ${A.dunes(1480, "#B88754", 30, 8)}
+        <g id="s5-build">${courses}${merlons}</g>
+        <g id="s5-camp">${A.tent(860, 1520, 1.0)}${A.tent(1000, 1540, 0.8)}
+          <g id="s5-flag">${A.flag(700, 1560, 1.1, "#C1272D")}</g>${A.parasol(930, 1600, 0.95)}</g>
+        ${A.vignette("s5-v", 1600, 0.85)}
+        <g id="s5-chips" opacity="0">${chips}</g>`;
+      T.mount(ID, document.getElementById("s5-root"));
+      const tl = gsap.timeline({ paused: true });
+      const at = (li, ui) => T.at(ID, 0, li, ui);
+      M.drift(tl, "#s5-cam", D, { scale: 1, transformOrigin: "50% 75%" }, { scale: 1.05 });
+      M.drift(tl, "#s5-clouds", D, { x: 0 }, { x: -60 });
+      tl.fromTo("#s5-camp", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, at(0, 1));
+      tl.fromTo("#s5-flag .flagcloth", { skewY: 0 }, { skewY: 4, duration: 0.8, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 0.8) - 1), yoyo: true, transformOrigin: "0% 50%" }, 0);
+      // the city goes up course by course
+      gsap.set("#s5-build .s5-course, #s5-merlons", { opacity: 0 });
+      document.querySelectorAll("#s5-build .s5-course").forEach((el, i) => {
+        tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at(1, 1) + i * 0.35);
+      });
+      tl.fromTo("#s5-merlons", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, at(1, 1) + 1.5);
+      // a port of his own: a ship comes in
+      tl.fromTo("#s5-ship", { x: -160, y: 1300, opacity: 0 }, { x: 330, y: 1300, opacity: 1, duration: 2.2, ease: "power2.out" }, at(2, 1));
+      M.bob(tl, "#s5-shipb", D, 6, 1.5, 1.4);
+      // the southern ports close to European traders
+      M.show(tl, "#s5-chips", at(3, 1), 0.4);
+      gsap.set(".s5-x", { opacity: 0 });
+      document.querySelectorAll(".s5-x").forEach((el, i) => M.pop(tl, el, at(3, 4) + i * 0.18, 0.35));
+      T.fadeIn(tl, ID, "#s5-root");
+      T.animate(tl, ID);
+      tl.to("#s5-chips", { opacity: 0, duration: 0.3 }, D - window.CUES.xf - 0.3);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,30 @@
+# essaouira-mogador
+
+Faceless Darija explainer reel: «علاش الصويرة سميتها الصويرة؟» (1080 × 1920, 30 fps, ~93 s).
+Brief, facts and sources: `BRIEF.md`.
+
+## Build
+
+```bash
+python3 tools/assemble.py      # script.json -> cues.js (timings) + index.html (scene hosts, audio)
+tools/bed.sh                   # music bed (synth, Gnaoua feel) + whoosh/pop, -14.5 LUFS
+python3 tools/reading_script.py  # livrables/script-lecture.md (timed lines for a voice take)
+npm run check
+npx --yes hyperframes@0.8.177 render --quality high --output livrables/essaouira-mogador-musique.mp4
+```
+
+## Layout
+
+- `script.json` — the Darija lines. `«…»` = amber word, `[[…]]` = amber pill; lines in one group stack,
+  a new group replaces the block; `title` = big number above the lines; `source` = small tag.
+- `lib/text.js` — word-by-word reveal, titles, source tags (`TXT`) and motion helpers (`MOV`).
+- `lib/art.js` — the flat vector kit (sky, sea, ramparts, towers, cannons, medina, boats, caravel,
+  Phoenician ship, brig, camels, murex, pins…), deterministic.
+- `compositions/sN-*.html` — one scene each; `chrome.html` — progress bar, channel pill, chapter label.
+- `tools/geo-morocco.js` — Morocco map geometry (Natural Earth, from minurso-sahara).
+
+## Adding a voice later
+
+Record against `livrables/script-lecture.md`, transcribe the take (word times), then replace the reading-time
+estimate in `tools/assemble.py` (`hold_for` / per-unit `t`) with the recorded word times and add the voice
+`<audio>` to the index (duck the bed under it).

@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+    #s7-words { position: absolute; top: 700px; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-start;
+      gap: 34px; direction: rtl; font-family: "Plex Arabic", sans-serif; z-index: 9; }
+    #s7-words .w { position: relative; text-align: center; min-width: 250px; }
+    #s7-words .big { font-size: 96px; font-weight: 700; line-height: 1.15; color: #E8EEEC; }
+    #s7-words .big b { color: #F4A62A; font-weight: 700; }
+    #s7-words .cap { font-size: 30px; font-weight: 600; color: #93A4A7; margin-top: 2px; }
+    #s7-words .arrow { font-size: 64px; color: #F4A62A; line-height: 1.6; font-family: "Space Grotesk", sans-serif; }
+    #s7-words .alt { position: absolute; top: 0; left: 0; right: 0; opacity: 0; }
+  </style>
+  <div id="s7-root" data-composition-id="s7" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden;background:#0D1316">
+    <div class="art" id="s7-cam"><svg id="s7-svg" viewBox="0 0 1080 1920"></svg></div>
+    <div id="s7-words">
+      <div class="w" id="s7-w1"><div id="s7-w1a"><div class="big">الصّور</div><div class="cap">السور</div></div>
+        <div class="alt" id="s7-w1b"><div class="big">الصورة</div><div class="cap">تصويرة</div></div></div>
+      <div class="arrow" id="s7-arr">←</div>
+      <div class="w" id="s7-w2"><div class="big">الصو<b>ي</b>رة</div><div class="cap">السور الصغير</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s7", A = window.ART, M = window.MOV, T = window.TXT, D = window.CUES.scenes[ID].dur;
+      const CX = 540, CY = 1290, R = 230;
+      let merl = "";
+      for (let i = 0; i < 44; i++) {
+        const a = (i / 44) * 360;
+        merl += `<rect class="s7-m" x="${CX - 10}" y="${CY - R - 34}" width="20" height="22" rx="2" fill="#D2BC96" transform="rotate(${a} ${CX} ${CY})"/>`;
+      }
+      document.getElementById("s7-svg").innerHTML = `
+        ${A.grid()}
+        <defs>${A.lin("s7-in", [[0, "#1C4A66"], [0.6, "#8CC0CF"], [1, "#BFE0E6"]])}
+          <clipPath id="s7-clip"><circle cx="${CX}" cy="${CY}" r="${R - 12}"/></clipPath></defs>
+        ${A.glow("s7-glow", CX, CY, 420, "#93CDBB", 0.14)}
+        <g id="s7-city">
+          <circle cx="${CX}" cy="${CY}" r="${R - 12}" fill="url(#s7-in)"/>
+          <g clip-path="url(#s7-clip)">
+            ${A.sea("s7-sea", CY + 90, 300, "#2E7186", "#173A47")}
+            ${A.gulls(77, 4, CX - 160, CX + 160, CY - 170, CY - 90, 0.5, 0.8, "#E8EEEC")}
+            ${A.medina(71, CX - 260, CX + 260, CY + 40, 70, 150, { minaretAt: 3 })}
+            ${A.medina(72, CX - 280, CX + 280, CY + 120, 60, 110, {})}
+          </g>
+        </g>
+        <circle id="s7-ring" cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#C8B18C" stroke-width="26"/>
+        <circle id="s7-ring2" cx="${CX}" cy="${CY}" r="${R - 11}" fill="none" stroke="#8E7556" stroke-width="5" opacity="0"/>
+        <g id="s7-merl">${merl}</g>
+        <g id="s7-frame" opacity="0">
+          <rect x="${CX - 330}" y="${CY - 330}" width="660" height="660" rx="6" fill="none" stroke="#F4A62A" stroke-width="18"/>
+          <rect x="${CX - 304}" y="${CY - 304}" width="608" height="608" rx="4" fill="none" stroke="#F4A62A" stroke-width="3" opacity="0.7"/>
+          ${[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => `<circle cx="${CX + sx * 330}" cy="${CY + sy * 330}" r="16" fill="#F4A62A"/>`).join("")}
+        </g>
+        ${A.vignette("s7-v", 1640, 0.8, false)}`;
+      T.mount(ID, document.getElementById("s7-root"));
+      const tl = gsap.timeline({ paused: true });
+      const a1 = (li, ui) => T.at(ID, 0, li, ui), a2 = (li, ui) => T.at(ID, 1, li, ui);
+      M.drift(tl, "#s7-cam", D, { scale: 1, transformOrigin: `${CX}px ${CY}px` }, { scale: 1.04 });
+      // the painted city appears with the new name
+      tl.fromTo("#s7-city", { opacity: 0, scale: 0.8, transformOrigin: `${CX}px ${CY}px` }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, a1(0, 2));
+      // ṣūr -> ṣuwayra
+      gsap.set(["#s7-w1", "#s7-arr", "#s7-w2"], { opacity: 0 });
+      tl.fromTo("#s7-w1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, a1(1, 2));
+      tl.fromTo("#s7-arr", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, a1(1, 3));
+      tl.fromTo("#s7-w2", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, a1(1, 4));
+      tl.fromTo("#s7-w2 b", { color: "#E8EEEC" }, { color: "#F4A62A", duration: 0.3 }, a1(1, 4) + 0.4);
+      // «السور الصغير»: the little wall closes around the city
+      gsap.set(["#s7-ring", "#s7-merl"], { opacity: 0 });
+      tl.set("#s7-ring", { opacity: 1 }, a1(2, 0) - 0.01);
+      M.draw(tl, "#s7-ring", a1(2, 0), 1.3, "power2.inOut");
+      tl.to("#s7-ring2", { opacity: 0.8, duration: 0.4 }, a1(2, 0) + 1.0);
+      tl.set("#s7-merl", { opacity: 1 }, a1(2, 0) + 0.6);
+      document.querySelectorAll(".s7-m").forEach((el, i) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12 }, a1(2, 0) + 0.6 + i * 0.025));
+      // another story: «الصورة»
+      tl.to("#s7-w1a", { opacity: 0, duration: 0.3 }, a2(0, 4) - 0.1);
+      tl.to("#s7-w1b", { opacity: 1, duration: 0.35 }, a2(0, 4) + 0.1);
+      tl.fromTo("#s7-frame", { opacity: 0, scale: 1.15, transformOrigin: `${CX}px ${CY}px` }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, a2(1, 1));
+      tl.to("#s7-words", { opacity: 0, duration: 0.3 }, D - window.CUES.xf - 0.3);
+      T.fadeIn(tl, ID, "#s7-root");
+      T.animate(tl, ID);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

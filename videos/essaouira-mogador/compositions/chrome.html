@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <style>
+    #chrome-root { position: absolute; inset: 0; pointer-events: none; direction: rtl; font-family: "Plex Arabic", sans-serif; }
+    #chrome-root .bar { position: absolute; top: 118px; height: 6px; border-radius: 3px; background: rgba(232, 238, 236, 0.22); overflow: hidden; }
+    #chrome-root .bar i { position: absolute; inset: 0; background: #F4A62A; transform-origin: 100% 50%; transform: scaleX(0); }
+    #chrome-root .chan { position: absolute; top: 146px; left: 56px; background: #F4A62A; color: #0D1316; font-weight: 700;
+      font-size: 27px; border-radius: 100px; padding: 2px 20px 7px; }
+    #chrome-root .chap { position: absolute; top: 146px; right: 56px; height: 48px; width: 420px; }
+    #chrome-root .chap span { position: absolute; top: 0; right: 0; white-space: nowrap; font-weight: 600; font-size: 29px;
+      color: #E8EEEC; opacity: 0; text-shadow: 0 2px 12px rgba(13, 19, 22, 0.6); }
+    #chrome-root .chap .n { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+  </style>
+  <div id="chrome-root" data-composition-id="chrome" data-width="1080" data-height="1920">
+    <div id="chrome-wrap"></div>
+  </div>
+  <script>
+    (function () {
+      const C = window.CUES;
+      const tl = gsap.timeline({ paused: true });
+      const wrap = document.getElementById("chrome-wrap");
+      const n = C.chapters.length, x0 = 56, x1 = 1024, gap = 10;
+      const sw = (x1 - x0 - gap * (n - 1)) / n;
+      let h = "";
+      C.chapters.forEach((c, i) => {
+        const right = 1080 - x1 + i * (sw + gap);
+        h += `<div class="bar" style="right:${right}px;width:${sw}px"><i id="chrome-f${i}"></i></div>`;
+      });
+      h += `<div class="chan">${C.channel}</div><div class="chap">`;
+      C.chapters.forEach((c, i) => {
+        const label = /^\d+$/.test(c.name) ? `<b class="n">${c.name}</b>` : c.name;
+        h += `<span id="chrome-c${i}">${label}</span>`;
+      });
+      wrap.innerHTML = h + "</div>";
+      C.chapters.forEach((c, i) => {
+        tl.fromTo(`#chrome-f${i}`, { scaleX: 0 }, { scaleX: 1, duration: c.end - c.start, ease: "none" }, c.start);
+        tl.fromTo(`#chrome-c${i}`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, c.start + (i ? 0.1 : 0));
+        if (i < n - 1) tl.to(`#chrome-c${i}`, { opacity: 0, y: -10, duration: 0.25, ease: "power2.in" }, c.end - 0.15);
+      });
+      tl.to("#chrome-wrap", { opacity: 0, duration: 0.4, ease: "power1.in" }, C.cta - 0.1);
+      window.__timelines["chrome"] = tl;
+    })();
+  </script>
+</template>

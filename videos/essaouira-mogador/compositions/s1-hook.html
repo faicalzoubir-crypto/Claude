@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden">
+    <div class="art" id="s1-cam"><svg id="s1-svg" viewBox="0 0 1080 1920"></svg></div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s1", A = window.ART, SC = window.CUES.scenes[ID], D = SC.dur;
+      const HZ = 1160;
+      const reflect = [0, 1, 2, 3, 4, 5, 6].map((i) =>
+        `<rect x="${640 - 40 * (1 + i * 0.35)}" y="${HZ + 14 + i * 26}" width="${80 * (1 + i * 0.35)}" height="7" rx="3.5" fill="#F6C063" opacity="${0.55 - i * 0.06}"/>`).join("");
+      document.getElementById("s1-svg").innerHTML = `
+        ${A.sky("s1-sky", [[0, "#0D1316"], [0.42, "#24202E"], [0.72, "#6A3540"], [0.9, "#C9683A"], [1, "#F2A54A"]], 0, HZ + 2)}
+        ${A.glow("s1-glow", 640, 1100, 460, "#F4A62A", 0.4)}
+        <g id="s1-sun">${A.sun(640, 1108, 74, "#F7C66A")}</g>
+        <g id="s1-clouds"><g opacity="0.55">${A.cloud(250, 820, 1.1, "#B9654E")}${A.cloud(880, 930, 0.8, "#B9654E")}</g></g>
+        ${A.island(7, 205, HZ, 330, 56, "#3B2833")}
+        ${A.sea("s1-sea", HZ, 760, "#7E4A48", "#0F2229")}
+        <g id="s1-refl">${reflect}</g>
+        <g id="s1-waves">${A.waves(3, HZ + 40, 1520, 26, "#F2C48A", 0.18)}</g>
+        <g id="s1-b1">${A.boat(70, 1300, 0.78, { hull: "#244F86" })}</g>
+        <g id="s1-b2">${A.boat(690, 1440, 0.95, { flip: true, hull: "#2563A8" })}</g>
+        <g id="s1-gulls">${A.gulls(21, 6, 120, 980, 640, 1000, 0.7, 1.3, "#1A1820")}</g>
+        <g id="s1-fort">
+          ${A.tower(790, 1470, 250, 1920, { fill: "#5E4538", shade: "#45322A" })}
+          ${A.wall(-20, 1100, 1640, 1920, { fill: "#6A4F40", shade: "#4D3A2E", seed: 4 })}
+          ${A.cannon(130, 1628, 1.1, "#1E2226")}${A.cannon(420, 1628, 1.1, "#1E2226")}
+        </g>
+        ${A.vignette("s1-v", 1560, 0.8)}`;
+      window.TXT.mount(ID, document.getElementById("s1-root"));
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1-cam", { scale: 1.0, transformOrigin: "50% 70%" }, { scale: 1.06, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s1-sun", { y: -10 }, { y: 34, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s1-clouds", { x: 0 }, { x: -60, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s1-gulls", { x: 60, y: 0 }, { x: -160, y: -40, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s1-waves", { x: 0 }, { x: 50, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s1-refl", { opacity: 0.75 }, { opacity: 1, duration: 0.9, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 0.9) - 1), yoyo: true }, 0);
+      tl.fromTo("#s1-b1", { y: 0, rotation: -1, transformOrigin: "50% 100%" }, { y: 8, rotation: 1.5, duration: 1.3, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 1.3) - 1), yoyo: true }, 0);
+      tl.fromTo("#s1-b2", { y: 6, rotation: 1, transformOrigin: "50% 100%" }, { y: -4, rotation: -1.5, duration: 1.6, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 1.6) - 1), yoyo: true }, 0);
+      window.TXT.fadeIn(tl, ID, "#s1-root");
+      window.TXT.animate(tl, ID);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

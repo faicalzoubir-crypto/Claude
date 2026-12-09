@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+    #s11-txt { top: 600px; }
+    #s11-txt .ln:first-child { font-size: 150px; line-height: 1.2; color: #F4A62A; margin-bottom: 26px; }
+    #s11-txt .ln:nth-child(2) { font-size: 52px; }
+    #s11-txt .ln:nth-child(3) { position: absolute; top: 720px; left: 0; right: 0; font-size: 40px; font-weight: 600; color: #E8EEEC; }
+    #s11-chan { position: absolute; top: 1430px; left: 0; right: 0; text-align: center; direction: rtl; z-index: 9; }
+    #s11-chan span { display: inline-block; background: #F4A62A; color: #0D1316; font-family: "Plex Arabic", sans-serif; font-weight: 700;
+      font-size: 32px; border-radius: 100px; padding: 2px 26px 8px; }
+  </style>
+  <div id="s11-root" data-composition-id="s11" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden;background:#0D1316">
+    <div class="art" id="s11-cam"><svg id="s11-svg" viewBox="0 0 1080 1920"></svg></div>
+    <div id="s11-chan"><span id="s11-chanp"></span></div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s11", A = window.ART, M = window.MOV, T = window.TXT, D = window.CUES.scenes[ID].dur;
+      document.getElementById("s11-chanp").textContent = window.CUES.channel;
+      document.getElementById("s11-svg").innerHTML = `
+        ${A.grid()}
+        ${A.glow("s11-g", 540, 860, 520, "#F4A62A", 0.1)}
+        <g id="s11-bub" transform="translate(540 1150)"><g id="s11-bubi">
+          <path d="M-90,-62 L90,-62 Q118,-62 118,-34 L118,34 Q118,62 90,62 L-20,62 L-62,100 L-58,62 L-90,62 Q-118,62 -118,34 L-118,-34 Q-118,-62 -90,-62 Z" fill="#141D21" stroke="#F4A62A" stroke-width="4"/>
+          <circle cx="-44" cy="0" r="13" fill="#F4A62A"/><circle cx="0" cy="0" r="13" fill="#F4A62A"/><circle cx="44" cy="0" r="13" fill="#F4A62A"/></g></g>`;
+      T.mount(ID, document.getElementById("s11-root"));
+      const tl = gsap.timeline({ paused: true });
+      const at = (li, ui) => T.at(ID, 0, li, ui);
+      M.pop(tl, "#s11-bubi", at(2, 0) - 0.15, 0.5);
+      tl.fromTo("#s11-bubi circle", { y: 0 }, { y: -8, duration: 0.3, ease: "sine.inOut", stagger: 0.12, repeat: Math.max(0, Math.floor((D - at(2, 0)) / 0.3) - 1), yoyo: true }, at(2, 0) + 0.5);
+      M.pop(tl, "#s11-chan", at(2, 0) + 0.3, 0.45);
+      T.fadeIn(tl, ID, "#s11-root");
+      T.animate(tl, ID, { keepEnd: true });
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

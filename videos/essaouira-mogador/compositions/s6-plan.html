@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <div id="s6-root" data-composition-id="s6" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden;background:#0D1316">
+    <div class="art" id="s6-cam"><svg id="s6-svg" viewBox="0 0 1080 1920"></svg></div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s6", A = window.ART, M = window.MOV, T = window.TXT, D = window.CUES.scenes[ID].dur;
+      const MINT = "#93CDBB", AMB = "#F4A62A";
+      const P = [[180, 810], [650, 760], [910, 940], [890, 1320], [420, 1430], [160, 1200]];
+      const poly = P.map((p, i) => (i ? "L" : "M") + p.join(",")).join(" ") + " Z";
+      // Vauban-style bastion at each corner: an arrowhead pointing out from the centre
+      const C = [530, 1090];
+      const bastions = P.map(([x, y], i) => {
+        const dx = x - C[0], dy = y - C[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+        const tip = [x + ux * 46, y + uy * 46], a = [x + nx * 40 - ux * 8, y + ny * 40 - uy * 8], b = [x - nx * 40 - ux * 8, y - ny * 40 - uy * 8];
+        return `<path class="s6-wall" d="M${a.join(",")} L${tip.join(",")} L${b.join(",")}" fill="none" stroke="${MINT}" stroke-width="5" stroke-linejoin="round"/>`;
+      }).join("");
+      // two straight main streets and a grid parallel to them, clipped to the walls
+      const ax1 = [[290, 790], [720, 1420]], ax2 = [[150, 1010], [910, 1140]];
+      const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); return [dx / L, dy / L]; };
+      const u1 = unit(...ax1), u2 = unit(...ax2);
+      let gridL = "";
+      for (let k = -5; k <= 5; k++) {
+        if (!k) continue;
+        const o1 = [ -u1[1] * k * 66, u1[0] * k * 66 ], o2 = [ -u2[1] * k * 70, u2[0] * k * 70 ];
+        gridL += `<path class="s6-grid" d="M${ax1[0][0] - u1[0] * 200 + o1[0]},${ax1[0][1] - u1[1] * 200 + o1[1]} L${ax1[1][0] + u1[0] * 200 + o1[0]},${ax1[1][1] + u1[1] * 200 + o1[1]}"/>`;
+        gridL += `<path class="s6-grid" d="M${ax2[0][0] - u2[0] * 200 + o2[0]},${ax2[0][1] - u2[1] * 200 + o2[1]} L${ax2[1][0] + u2[0] * 200 + o2[0]},${ax2[1][1] + u2[1] * 200 + o2[1]}"/>`;
+      }
+      let ticks = "";
+      for (let i = 0; i <= 26; i++) ticks += `<rect x="${i * 20}" y="0" width="3" height="${i % 5 ? 12 : 22}" fill="#0D1316"/>`;
+      const ang = (Math.atan2(u1[1], u1[0]) * 180) / Math.PI;
+      document.getElementById("s6-svg").innerHTML = `
+        ${A.grid()}
+        <defs><clipPath id="s6-clip"><path d="${poly}"/></clipPath>
+          ${A.lin("s6-top", [[0, "#0D1316", 0.95], [1, "#0D1316", 0]])}</defs>
+        <g id="s6-sea" opacity="0.5"><text x="70" y="1100" class="lbl" font-size="30" fill="#6E8186" transform="rotate(-90 70 1100)" text-anchor="middle">البحر</text>
+          ${A.waves(66, 850, 1400, 14, "#6E8186", 0.5)}</g>
+        <g clip-path="url(#s6-clip)" stroke="${MINT}" stroke-width="2.5" opacity="0.75" fill="none">${gridL}</g>
+        <path id="s6-ax1" d="M${ax1[0].join(",")} L${ax1[1].join(",")}" stroke="${MINT}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path id="s6-ax2" d="M${ax2[0].join(",")} L${ax2[1].join(",")}" stroke="${MINT}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path class="s6-wall" d="${poly}" fill="none" stroke="${MINT}" stroke-width="5" stroke-linejoin="round"/>${bastions}
+        <g id="s6-ruler" opacity="0"><g transform="translate(${ax1[0][0]} ${ax1[0][1]}) rotate(${ang})"><g id="s6-rulerb" transform="translate(0 -60)">
+          <rect x="0" y="0" width="540" height="44" rx="4" fill="${AMB}"/>${ticks}</g></g></g>
+        <g id="s6-rose" opacity="0.8" transform="translate(940 1480)"><circle r="54" fill="none" stroke="#26343B" stroke-width="2"/>
+          <path d="M0,-64 L12,0 L0,64 L-12,0 Z" fill="#6E8186"/><path d="M0,-64 L12,0 L-12,0 Z" fill="${AMB}"/>
+          <text y="-78" class="lbl-num" font-size="24" fill="#93A4A7" text-anchor="middle">N</text></g>
+        <g id="s6-block" opacity="0"><rect x="80" y="1440" width="380" height="100" rx="10" fill="#141D21" stroke="#26343B" stroke-width="1.5"/>
+          <text x="270" y="1483" class="lbl-num" font-size="30" fill="#E8EEEC" text-anchor="middle">MOGADOR</text>
+          <text x="270" y="1520" class="lbl-num" font-size="22" font-weight="500" fill="#93A4A7" text-anchor="middle" font-style="italic">Th. Cornut, ingénieur</text></g>
+        <rect x="0" y="0" width="1080" height="720" fill="url(#s6-top)"/>`;
+      T.mount(ID, document.getElementById("s6-root"));
+      const tl = gsap.timeline({ paused: true });
+      const at = (li, ui) => T.at(ID, 0, li, ui);
+      M.drift(tl, "#s6-cam", D, { scale: 1.04, rotation: -1, transformOrigin: "50% 60%" }, { scale: 1.0, rotation: 0 });
+      tl.set(["#s6-ax1", "#s6-ax2", ".s6-wall", ".s6-grid"], { opacity: 1 }, 0);
+      M.show(tl, "#s6-block", at(0, 3), 0.5);
+      // «بالمسطرة»: the ruler slides along the first street while it is drawn, then the second
+      M.show(tl, "#s6-ruler", at(1, 0) - 0.2, 0.3);
+      tl.fromTo("#s6-rulerb", { x: -40 }, { x: 260, duration: 1.3, ease: "power2.inOut" }, at(1, 0));
+      M.draw(tl, "#s6-ax1", at(1, 0), 1.3);
+      M.draw(tl, "#s6-ax2", at(1, 2), 1.1);
+      tl.to("#s6-ruler", { opacity: 0, duration: 0.3 }, at(1, 2) + 1.0);
+      // straight streets, then the walls with their bastions
+      M.draw(tl, ".s6-grid", at(2, 0), 1.4, "power1.inOut");
+      M.draw(tl, ".s6-wall", at(2, 2), 1.6);
+      T.fadeIn(tl, ID, "#s6-root");
+      T.animate(tl, ID);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

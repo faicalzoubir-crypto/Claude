@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <div id="s3-root" data-composition-id="s3" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden;background:#0D1316">
+    <div class="art" id="s3-cam"><svg id="s3-svg" viewBox="0 0 1080 1920"></svg></div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s3", A = window.ART, M = window.MOV, T = window.TXT, G = window.GEO, D = window.CUES.scenes[ID].dur;
+      // same Mercator as tools/build_map.py (minurso-sahara): lon -18.9..-0.6, lat top 37.3, plane 1000 wide
+      const rad = (d) => (d * Math.PI) / 180, merc = (la) => Math.log(Math.tan(Math.PI / 4 + rad(la) / 2));
+      const K = 1000 / rad(18.3), P = (lon, lat) => [rad(lon + 18.9) * K, (merc(37.3) - merc(lat)) * K];
+      const k = 3.2, [ex, ey] = P(-9.77, 31.51), SX = 560, SY = 1150;
+      const tx = SX - ex * k, ty = SY - ey * k;
+      const S = (lon, lat) => { const [x, y] = P(lon, lat); return [tx + x * k, ty + y * k]; };
+      const city = (name, lon, lat, dx = 16, anchor = "start") => {
+        const [x, y] = S(lon, lat);
+        return `<circle cx="${x}" cy="${y}" r="7" fill="#93A4A7"/><text x="${x + dx}" y="${y + 10}" class="lbl" font-size="30" fill="#93A4A7" text-anchor="${anchor}">${name}</text>`;
+      };
+      const neigh = Object.values(G.neighbours).map((d) => `<path d="${d}" fill="#141D21" stroke="#26343B" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("");
+      const towerIcon = `<g transform="translate(0 0)"><rect x="-26" y="-40" width="52" height="64" fill="#93CDBB"/><g fill="#93CDBB"><rect x="-30" y="-54" width="14" height="16"/><rect x="-7" y="-54" width="14" height="16"/><rect x="16" y="-54" width="14" height="16"/></g><rect x="-7" y="-8" width="14" height="32" rx="7" fill="#141D21"/></g>`;
+      const qubbaIcon = `<g><rect x="-30" y="-20" width="60" height="44" fill="#E8EEEC"/><path d="M-30,-20 Q-30,-62 0,-62 Q30,-62 30,-20 Z" fill="#E8EEEC"/><rect x="-4" y="-74" width="8" height="14" fill="#F4A62A"/><path d="M-9,24 L-9,0 Q0,-12 9,0 L9,24 Z" fill="#2F6FB3"/></g>`;
+      const card = (id, x, y, icon, title, sub) => `<g id="${id}" opacity="0"><rect x="${x}" y="${y}" width="410" height="150" rx="14" fill="#141D21" stroke="#26343B" stroke-width="1.5"/>
+        <g transform="translate(${x + 340} ${y + 82})">${icon}</g>
+        <text x="${x + 280}" y="${y + 70}" class="lbl" font-size="42" fill="#E8EEEC" text-anchor="end" font-weight="700">${title}</text>
+        <text x="${x + 280}" y="${y + 116}" class="lbl" font-size="27" fill="#93A4A7" text-anchor="end">${sub}</text></g>`;
+      const [px, py] = S(-9.77, 31.51);
+      document.getElementById("s3-svg").innerHTML = `
+        ${A.grid()}
+        <defs><filter id="s3-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+          ${A.lin("s3-top", [[0, "#0D1316", 0.95], [0.7, "#0D1316", 0.85], [1, "#0D1316", 0]])}</defs>
+        <g id="s3-map">
+          <g transform="translate(${tx} ${ty}) scale(${k})">${neigh}
+            <path d="${G.territory}" fill="none" stroke="#93CDBB" stroke-width="5" opacity="0.45" filter="url(#s3-glow)" vector-effect="non-scaling-stroke"/>
+            <path d="${G.territory}" fill="#213130" stroke="#93CDBB" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>
+          ${city("آسفي", -9.237, 32.3, 16)}${city("مراكش", -7.99, 31.63, 16)}${city("أكادير", -9.6, 30.42, 16)}
+          <text x="250" y="1530" class="lbl" font-size="30" fill="#6E8186" text-anchor="middle" letter-spacing="2">المحيط الأطلسي</text>
+        </g>
+        <rect x="0" y="0" width="1080" height="780" fill="url(#s3-top)"/>
+        <g id="s3-link1" opacity="0"><path d="M${px - 30},${py - 70} L480,980" stroke="#93CDBB" stroke-width="2" stroke-dasharray="6 8"/></g>
+        <g id="s3-link2" opacity="0"><path d="M${px - 30},${py - 50} L480,1330" stroke="#E8EEEC" stroke-width="2" stroke-dasharray="6 8"/></g>
+        ${card("s3-c1", 70, 900, towerIcon, "ميگدول", "بالفينيقية")}
+        ${card("s3-c2", 70, 1260, qubbaIcon, "سيدي مكدول", "وَلي مدفون فالمدينة")}
+        <g id="s3-pinw"><g id="s3-pin">${A.pin(px, py, 1.05)}</g></g>
+        <g id="s3-name" opacity="0"><rect x="${px + 44}" y="${py - 112}" width="250" height="68" rx="34" fill="#F4A62A"/>
+          <text x="${px + 169}" y="${py - 66}" class="lbl" font-size="38" font-weight="700" fill="#0D1316" text-anchor="middle">موكادور</text></g>
+        ${A.vignette("s3-v", 1620, 0.9, false)}`;
+      T.mount(ID, document.getElementById("s3-root"));
+      const tl = gsap.timeline({ paused: true });
+      const at = (li, ui) => T.at(ID, 0, li, ui);
+      tl.fromTo("#s3-map", { scale: 0.86, opacity: 0.4, transformOrigin: `${SX}px ${SY}px` }, { scale: 1, opacity: 1, duration: 1.6, ease: "power2.out" }, 0);
+      M.drift(tl, "#s3-cam", D, { scale: 1, transformOrigin: `${SX}px ${SY}px` }, { scale: 1.06 }, 0);
+      tl.fromTo("#s3-pin", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "bounce.out" }, at(0, 1) - 0.25);
+      M.pop(tl, "#s3-name", at(0, 1) + 0.25);
+      M.show(tl, "#s3-link1", at(1, 6) - 0.1, 0.4);
+      tl.fromTo("#s3-c1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, at(1, 6));
+      tl.to("#s3-c1 rect", { stroke: "#F4A62A", duration: 0.3 }, at(2, 1));
+      M.show(tl, "#s3-link2", at(3, 5) - 0.1, 0.4);
+      tl.fromTo("#s3-c2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, at(3, 5));
+      tl.to("#s3-c1 rect", { stroke: "#26343B", duration: 0.3 }, at(3, 5));
+      T.fadeIn(tl, ID, "#s3-root");
+      T.animate(tl, ID);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
