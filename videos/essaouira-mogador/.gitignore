@@ -5,3 +5,4 @@ renders/
 assets/music/bed.wav
 # render work folder (the renderer writes it next to the output)
 livrables/work-*/
+livrables/.*.hf-transaction-*/
