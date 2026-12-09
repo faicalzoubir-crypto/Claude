@@ -5,11 +5,13 @@
     @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
     @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
     @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
-    #s11-txt { top: 600px; }
-    #s11-txt .ln:first-child { font-size: 150px; line-height: 1.2; color: #F4A62A; margin-bottom: 26px; }
+    #s11-txt { top: 400px; }
+    #s11-txt .ln:first-child { font-size: 150px; line-height: 1.2; color: #F4A62A; margin-bottom: 22px; }
     #s11-txt .ln:nth-child(2) { font-size: 52px; }
-    #s11-txt .ln:nth-child(3) { position: absolute; top: 720px; left: 0; right: 0; font-size: 40px; font-weight: 600; color: #E8EEEC; }
-    #s11-chan { position: absolute; top: 1430px; left: 0; right: 0; text-align: center; direction: rtl; z-index: 9; }
+    #s11-txt .ln:nth-child(3) { font-size: 60px; }
+    #s11-txt .ln:nth-child(4) { position: absolute; top: 740px; left: 0; right: 0; font-size: 40px; font-weight: 600; color: #E8EEEC; }
+    #s11-root .vote { font-family: "Plex Arabic", sans-serif; font-weight: 700; }
+    #s11-chan { position: absolute; top: 1440px; left: 0; right: 0; text-align: center; direction: rtl; z-index: 9; }
     #s11-chan span { display: inline-block; background: #F4A62A; color: #0D1316; font-family: "Plex Arabic", sans-serif; font-weight: 700;
       font-size: 32px; border-radius: 100px; padding: 2px 26px 8px; }
   </style>
@@ -24,15 +26,23 @@
       document.getElementById("s11-svg").innerHTML = `
         ${A.grid()}
         ${A.glow("s11-g", 540, 860, 520, "#F4A62A", 0.1)}
-        <g id="s11-bub" transform="translate(540 1150)"><g id="s11-bubi">
+        <g id="s11-yes" opacity="0"><rect x="560" y="930" width="400" height="124" rx="62" fill="#141D21" stroke="#93CDBB" stroke-width="4"/>
+          <circle cx="890" cy="992" r="36" fill="#93CDBB"/><path d="M872,993 L885,1007 L909,978" stroke="#0D1316" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="720" y="1010" class="vote" font-size="48" fill="#E8EEEC" text-anchor="middle">متافق</text></g>
+        <g id="s11-no" opacity="0"><rect x="120" y="930" width="400" height="124" rx="62" fill="#141D21" stroke="#F25C54" stroke-width="4"/>
+          <circle cx="450" cy="992" r="36" fill="#F25C54"/><path d="M436,978 L464,1006 M464,978 L436,1006" stroke="#0D1316" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <text x="275" y="1010" class="vote" font-size="48" fill="#E8EEEC" text-anchor="middle">ماشي متافق</text></g>
+        <g id="s11-bub" transform="translate(540 1300) scale(0.72)"><g id="s11-bubi">
           <path d="M-90,-62 L90,-62 Q118,-62 118,-34 L118,34 Q118,62 90,62 L-20,62 L-62,100 L-58,62 L-90,62 Q-118,62 -118,34 L-118,-34 Q-118,-62 -90,-62 Z" fill="#141D21" stroke="#F4A62A" stroke-width="4"/>
           <circle cx="-44" cy="0" r="13" fill="#F4A62A"/><circle cx="0" cy="0" r="13" fill="#F4A62A"/><circle cx="44" cy="0" r="13" fill="#F4A62A"/></g></g>`;
       T.mount(ID, document.getElementById("s11-root"));
       const tl = gsap.timeline({ paused: true });
       const at = (li, ui) => T.at(ID, 0, li, ui);
-      M.pop(tl, "#s11-bubi", at(2, 0) - 0.15, 0.5);
-      tl.fromTo("#s11-bubi circle", { y: 0 }, { y: -8, duration: 0.3, ease: "sine.inOut", stagger: 0.12, repeat: Math.max(0, Math.floor((D - at(2, 0)) / 0.3) - 1), yoyo: true }, at(2, 0) + 0.5);
-      M.pop(tl, "#s11-chan", at(2, 0) + 0.3, 0.45);
+      M.pop(tl, "#s11-yes", at(2, 1), 0.45);
+      M.pop(tl, "#s11-no", at(2, 3), 0.45);
+      M.pop(tl, "#s11-bubi", at(3, 0) - 0.15, 0.5);
+      tl.fromTo("#s11-bubi circle", { y: 0 }, { y: -8, duration: 0.3, ease: "sine.inOut", stagger: 0.12, repeat: Math.max(0, Math.floor((D - at(3, 0)) / 0.3) - 1), yoyo: true }, at(3, 0) + 0.5);
+      M.pop(tl, "#s11-chan", at(3, 0) + 0.3, 0.45);
       T.fadeIn(tl, ID, "#s11-root");
       T.animate(tl, ID, { keepEnd: true });
       window.__timelines[ID] = tl;

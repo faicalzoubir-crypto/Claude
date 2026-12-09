@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <div id="s0-root" data-composition-id="s0" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden;background:#0D1316">
+    <div class="art" id="s0-cam"><svg id="s0-svg" viewBox="0 0 1080 1920"></svg></div>
+  </div>
+  <script>
+    (function () {
+      // Hook: the November 2026 news, and "which city is this?" — a map of Morocco with an unnamed pin.
+      const ID = "s0", A = window.ART, M = window.MOV, T = window.TXT, G = window.GEO, D = window.CUES.scenes[ID].dur;
+      // same Mercator as s3-map (minurso-sahara build): lon -18.9..-0.6, lat top 37.3, plane 1000 wide
+      const rad = (d) => (d * Math.PI) / 180, merc = (la) => Math.log(Math.tan(Math.PI / 4 + rad(la) / 2));
+      const K = 1000 / rad(18.3), P = (lon, lat) => [rad(lon + 18.9) * K, (merc(37.3) - merc(lat)) * K];
+      const k = 1.4, [ex, ey] = P(-9.77, 31.51), SX = 600, SY = 1130;
+      const tx = SX - ex * k, ty = SY - ey * k;
+      const neigh = Object.values(G.neighbours).map((d) => `<path d="${d}" fill="#141D21" stroke="#26343B" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("");
+      document.getElementById("s0-svg").innerHTML = `
+        ${A.grid()}
+        <defs><filter id="s0-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+          ${A.lin("s0-top", [[0, "#0D1316", 0.96], [0.72, "#0D1316", 0.88], [1, "#0D1316", 0]])}</defs>
+        <g id="s0-map">
+          <g transform="translate(${tx} ${ty}) scale(${k})">${neigh}
+            <path d="${G.territory}" fill="none" stroke="#93CDBB" stroke-width="5" opacity="0.45" filter="url(#s0-blur)" vector-effect="non-scaling-stroke"/>
+            <path d="${G.territory}" fill="#213130" stroke="#93CDBB" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>
+          <text x="300" y="1060" class="lbl" font-size="30" fill="#6E8186" text-anchor="middle" letter-spacing="2">المحيط الأطلسي</text>
+        </g>
+        <rect x="0" y="0" width="1080" height="800" fill="url(#s0-top)"/>
+        <g id="s0-ringw" transform="translate(${SX} ${SY})">
+          <circle id="s0-ring1" r="70" fill="none" stroke="#F4A62A" stroke-width="4" opacity="0"/>
+          <circle id="s0-ring2" r="70" fill="none" stroke="#F4A62A" stroke-width="4" opacity="0"/></g>
+        <g transform="translate(${SX} ${SY})"><g id="s0-pin">
+          <path d="M0,0 Q-50,-64 -50,-102 A50,50 0 1 1 50,-102 Q50,-64 0,0 Z" fill="#F4A62A"/>
+          <circle cx="0" cy="-102" r="36" fill="#0D1316"/>
+          <text id="s0-q" x="0" y="-84" class="lbl" font-size="54" font-weight="700" fill="#F4A62A" text-anchor="middle">؟</text></g></g>
+        ${A.vignette("s0-v", 1600, 0.9, false)}`;
+      T.mount(ID, document.getElementById("s0-root"));
+      const tl = gsap.timeline({ paused: true });
+      const at = (gi, li, ui) => T.at(ID, gi, li, ui);
+      tl.fromTo("#s0-map", { scale: 0.9, opacity: 0.35, transformOrigin: `${SX}px ${SY}px` }, { scale: 1, opacity: 1, duration: 1.8, ease: "power2.out" }, 0);
+      M.drift(tl, "#s0-cam", D, { scale: 1, transformOrigin: `${SX}px ${SY}px` }, { scale: 1.07 });
+      const tPin = at(0, 1, 3) - 0.2;
+      tl.fromTo("#s0-pin", { y: -180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "bounce.out" }, tPin);
+      ["#s0-ring1", "#s0-ring2"].forEach((sel, i) => {
+        const t0 = tPin + 0.5 + i * 0.7, per = 1.4;
+        tl.fromTo(sel, { scale: 0.4, opacity: 0.9, transformOrigin: "50% 50%" },
+          { scale: 2.4, opacity: 0, duration: per, ease: "power1.out", repeat: Math.max(0, Math.floor((D - t0) / per) - 1) }, t0);
+      });
+      const tQ = at(1, 0, 2);
+      tl.fromTo("#s0-q", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.35, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1 }, tQ);
+      tl.fromTo("#s0-svg", { scale: 1, transformOrigin: `${SX}px ${SY}px` }, { scale: 1.08, duration: 1.2, ease: "power2.out" }, tQ - 0.1);
+      T.fadeIn(tl, ID, "#s0-root");
+      T.animate(tl, ID);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

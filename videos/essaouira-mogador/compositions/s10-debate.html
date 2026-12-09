@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "Plex Arabic"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2"); font-weight: 500; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2"); font-weight: 700; }
+  </style>
+  <style>
+    #s10-root .plate-ar { font-family: "Plex Arabic", sans-serif; font-weight: 700; }
+    #s10-root .plate-la { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 8px; }
+  </style>
+  <div id="s10-root" data-composition-id="s10" data-width="1080" data-height="1920" style="position:absolute;inset:0;overflow:hidden">
+    <div class="art" id="s10-cam"><svg id="s10-svg" viewBox="0 0 1080 1920"></svg></div>
+  </div>
+  <script>
+    (function () {
+      // The 2026 debate: a city name plate flips between الصويرة and موكادور; no decision yet (؟).
+      const ID = "s10", A = window.ART, M = window.MOV, T = window.TXT, D = window.CUES.scenes[ID].dur;
+      const HZ = 1210, IX = 870;
+      const dusk = { wall: "#4A4458", shade: "#3A3548", blue: "#2B3E66" };
+      const plate = (id, ar, la, op) => `<g id="${id}" opacity="${op}">
+          <rect x="230" y="790" width="620" height="240" rx="22" fill="#141D21" stroke="#93CDBB" stroke-width="5"/>
+          <rect x="248" y="808" width="584" height="204" rx="14" fill="none" stroke="#26343B" stroke-width="2"/>
+          <text x="540" y="910" class="plate-ar" font-size="92" fill="#E8EEEC" text-anchor="middle">${ar}</text>
+          <text x="540" y="982" class="plate-la" font-size="40" fill="#93A4A7" text-anchor="middle">${la}</text></g>`;
+      document.getElementById("s10-svg").innerHTML = `
+        ${A.sky("s10-sky", [[0, "#0D1316"], [0.5, "#1E2240"], [0.85, "#5A3A55"], [1, "#B0645A"]], 0, HZ + 2)}
+        ${A.glow("s10-sg", 300, HZ - 10, 380, "#F4A62A", 0.22)}
+        ${A.stars(103, 50, 700, "#E8EEEC")}
+        <g id="s10-isle">${A.island(17, IX, HZ + 2, 300, 58, "#2E2A3C")}</g>
+        ${A.sea("s10-sea", HZ, 710, "#3E3552", "#0F1A22")}
+        <g id="s10-waves">${A.waves(23, HZ + 24, 1480, 20, "#E7B49A", 0.16)}</g>
+        <g id="s10-town">
+          ${A.medina(41, -40, 1120, 1520, 80, 170, Object.assign({ minaretAt: 5 }, dusk))}
+          ${A.wall(-40, 1120, 1560, 1920, { fill: "#3A3445", shade: "#2C2838", seed: 7 })}
+        </g>
+        <g id="s10-gulls">${A.gulls(29, 5, 80, 1000, 1000, 1160, 0.6, 1.1, "#0D1316")}</g>
+        <g id="s10-sign">
+          <rect x="360" y="1030" width="18" height="700" fill="#2E3B40"/><rect x="702" y="1030" width="18" height="700" fill="#2E3B40"/>
+          <g id="s10-plates">
+            ${plate("s10-pa", "الصويرة", "ESSAOUIRA", 1)}
+            ${plate("s10-pb", "موكادور", "MOGADOR", 0)}
+          </g>
+          <g id="s10-q" opacity="0"><circle cx="850" cy="790" r="52" fill="#F4A62A"/>
+            <text x="850" y="814" class="plate-ar" font-size="64" fill="#0D1316" text-anchor="middle">؟</text></g>
+        </g>
+        <g id="s10-map" opacity="0"><g transform="translate(748 1150) rotate(-5)">
+          <rect x="0" y="0" width="300" height="190" rx="6" fill="#E9DCC0" stroke="#B89F74" stroke-width="3"/>
+          <path d="M40,20 Q70,70 60,110 Q50,150 90,180" stroke="#8A6E48" stroke-width="3" fill="none"/>
+          <circle cx="66" cy="100" r="7" fill="#8A3B2E"/>
+          <text x="84" y="108" font-family="serif" font-style="italic" font-size="32" fill="#5A4630">Mogador</text>
+          <text x="150" y="168" class="lbl" font-size="26" fill="#5A4630" text-anchor="middle">خريطة قديمة</text></g></g>
+        ${A.vignette("s10-v", 1600, 0.85)}`;
+      T.mount(ID, document.getElementById("s10-root"));
+      const tl = gsap.timeline({ paused: true });
+      const a1 = (li, ui) => T.at(ID, 0, li, ui), a2 = (li, ui) => T.at(ID, 1, li, ui);
+      M.drift(tl, "#s10-cam", D, { scale: 1.04, transformOrigin: "50% 60%" }, { scale: 1 });
+      M.drift(tl, "#s10-waves", D, { x: 0 }, { x: 40 });
+      M.drift(tl, "#s10-gulls", D, { x: 40, y: 0 }, { x: -120, y: -30 });
+      tl.fromTo("#s10-sign", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.25);
+      // flip: the visible plate folds shut, the other opens (scaleY around the plate centre)
+      const flip = (from, to, t) => {
+        tl.fromTo(from, { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, t);
+        tl.set(from, { opacity: 0 }, t + 0.18);
+        tl.fromTo(to, { opacity: 1, scaleY: 0, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.22, ease: "back.out(2)", immediateRender: false }, t + 0.18);
+      };
+      flip("#s10-pa", "#s10-pb", a1(1, 2));
+      tl.fromTo("#s10-map", { opacity: 0, y: 30, rotation: 4, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, a1(2, 0));
+      tl.to("#s10-map", { opacity: 0, y: 20, duration: 0.3, ease: "power2.in" }, T.at(ID, 1, 0, 0) - 0.4);
+      flip("#s10-pb", "#s10-pa", a2(1, 0));
+      M.pop(tl, "#s10-q", a2(2, 2) + 0.05, 0.5);
+      tl.fromTo("#s10-q", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 10, duration: 0.5, ease: "sine.inOut", yoyo: true,
+        repeat: Math.max(0, Math.floor((D - a2(2, 2) - 0.6) / 0.5) - 1) }, a2(2, 2) + 0.6);
+      T.fadeIn(tl, ID, "#s10-root");
+      T.animate(tl, ID);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

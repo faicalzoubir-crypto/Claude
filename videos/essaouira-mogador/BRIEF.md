@@ -1,10 +1,17 @@
-# BRIEF: «علاش الصويرة سميتها الصويرة؟»
+# BRIEF: «واش ترجع الصويرة موكادور؟» (v2)
 
 - **What:** a faceless explainer reel about Essaouira's names (Mogador → Essaouira), modelled on the
   user's reference reel (a Darija "understand it with me" history short about El Jadida): flat vector
   illustrated scenes, the Darija text appearing word by word, one amber key word or pill per line,
   a chapter progress bar at the top, a source tag per scene, a closing question asking viewers to comment.
-- **Format:** 1080 × 1920, 30 fps, about 93 s. Instagram Reels / TikTok / Shorts.
+- **v2 structure (user, 2026-12-09):** open on the news (André Azoulay recently called for bringing back the
+  city's old name) and the question «شنو هي هاد المدينة؟» with the city unnamed (map + pin «؟»); reveal
+  Essaouira / Mogador; tell where both names come from (unchanged body); then the 2026 debate (both sides,
+  no decision yet) and the closing question: if the administrative name became Mogador, do you agree or not?
+  The «مرسى تمبكتو» teaser was dropped so it does not compete with that question.
+- **Wording kept accurate:** a call/proposal at a forum, not a decision; Azoulay himself said it is not about
+  changing the name in official documents; Essaouira remains the official name. No portrait of him: text only.
+- **Format:** 1080 × 1920, 30 fps, about 111 s (v1: 93 s). Instagram Reels / TikTok / Shorts.
 - **Language:** Moroccan Darija in Arabic script (RTL). The user proofreads the wording.
 - **Sound:** text + music for now (no voice yet). Music synthesized here (Gnaoua feel: guembri,
   qraqeb, claps, drone), -14.5 LUFS. `livrables/script-lecture.md` gives the timed lines for recording
@@ -31,4 +38,8 @@
 | Ten years after its foundation, Morocco's principal port; linked the Sahara with Europe | Schroeter; UNESCO |
 | Official name Essaouira after independence (1956; some sources 1957) | several, see search notes |
 | Medina inscribed on the World Heritage List in 2001 | UNESCO WHC 753 |
-| Known as "the port of Timbuktu" (teaser for the next episode) | UNESCO nomination file |
+| Known as "the port of Timbuktu" (v1 teaser only, dropped in v2) | UNESCO nomination file |
+| 19 Nov 2026, opening of the first «Mogador Essaouira Conversations»: royal adviser André Azoulay (born in Essaouira, 1941; founding president of the Essaouira-Mogador Association, 1992) calls for "recovering" the name Mogador | Hespress; Le Matin (lematin.ma/nation/…/376751); Alyaoum24 FR (66735); Zanqa20 (rue20.com/1046791) |
+| He says it is not simple and not about changing the name in official documents but about restoring a history; cites 12th–13th-century maps; calls the name Moroccan, not colonial | Akhbarona (436192); Zanqa20; Alyaoum24 FR |
+| Pushback: PJD warns against touching the city's identity; Driss El Ganbouri questions his mandate; Al-Quds op-ed against replacing the name | Nichane (377597); Moroccomail (22/11/2026); Al-Quds Al-Arabi |
+| No official decision; Essaouira remains the official name (checked 2026-12-09) | Alyaoum24 FR; Communes Maroc (11/2026) |
