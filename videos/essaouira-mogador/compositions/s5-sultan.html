@@ -50,12 +50,12 @@
       });
       tl.fromTo("#s5-merlons", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, at(1, 1) + 1.5);
       // a port of his own: a ship comes in
-      tl.fromTo("#s5-ship", { x: -160, y: 1300, opacity: 0 }, { x: 330, y: 1300, opacity: 1, duration: 2.2, ease: "power2.out" }, at(2, 1));
+      tl.fromTo("#s5-ship", { x: -160, y: 1300, opacity: 0 }, { x: 330, y: 1300, opacity: 1, duration: 2.2, ease: "power2.out" }, at(1, 4));
       M.bob(tl, "#s5-shipb", D, 6, 1.5, 1.4);
       // the southern ports close to European traders
-      M.show(tl, "#s5-chips", at(3, 1), 0.4);
+      M.show(tl, "#s5-chips", at(2, 1), 0.4);
       gsap.set(".s5-x", { opacity: 0 });
-      document.querySelectorAll(".s5-x").forEach((el, i) => M.pop(tl, el, at(3, 4) + i * 0.18, 0.35));
+      document.querySelectorAll(".s5-x").forEach((el, i) => M.pop(tl, el, at(2, 4) + i * 0.18, 0.35));
       T.fadeIn(tl, ID, "#s5-root");
       T.animate(tl, ID);
       tl.to("#s5-chips", { opacity: 0, duration: 0.3 }, D - window.CUES.xf - 0.3);

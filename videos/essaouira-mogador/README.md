@@ -1,9 +1,10 @@
 # essaouira-mogador
 
-Faceless Darija explainer reel: «واش ترجع الصويرة موكادور؟» (1080 × 1920, 30 fps, ~111 s). v2 opens on
+Faceless Darija explainer reel: «واش ترجع الصويرة موكادور؟» (1080 × 1920, 30 fps, ~90 s). It opens on
 André Azoulay's November 2026 call to bring back the name Mogador, tells the history of both names, and ends
-by asking viewers whether they agree with changing the administrative name. v1 (history only, ~93 s) is
-`livrables/essaouira-mogador-musique.mp4`.
+by asking viewers whether they agree with changing the administrative name. Current cut: v3
+(`livrables/essaouira-mogador-v3.mp4`, 89.6 s). Earlier cuts: v2 (same story, 110.8 s) and v1 (history only,
+92.6 s), also in `livrables/`.
 Brief, facts and sources: `BRIEF.md`.
 
 ## Build
@@ -13,7 +14,7 @@ python3 tools/assemble.py      # script.json -> cues.js (timings) + index.html (
 tools/bed.sh                   # music bed (synth, Gnaoua feel) + whoosh/pop, -14.5 LUFS
 python3 tools/reading_script.py  # livrables/script-lecture.md (timed lines for a voice take)
 npm run check
-npx --yes hyperframes@0.8.177 render --quality high --output livrables/essaouira-mogador-v2.mp4
+npx --yes hyperframes@0.8.177 render --quality high --output livrables/essaouira-mogador-v3.mp4
 ```
 
 ## Layout

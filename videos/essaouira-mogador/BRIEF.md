@@ -11,7 +11,11 @@
   The «مرسى تمبكتو» teaser was dropped so it does not compete with that question.
 - **Wording kept accurate:** a call/proposal at a forum, not a decision; Azoulay himself said it is not about
   changing the name in official documents; Essaouira remains the official name. No portrait of him: text only.
-- **Format:** 1080 × 1920, 30 fps, about 111 s (v1: 93 s). Instagram Reels / TikTok / Shorts.
+- **v3 (user: «بغيت الفيديو أقصر»):** 89.6 s, close to the reference's 85 s. Cut the Portuguese fort scene
+  (1506, Castelo Real: a side story that explains neither name) and one secondary line in the dye, sultan,
+  Cornut, name, port, independence (UNESCO 2001) and debate scenes; CTA hold 2.5 s. Nothing about the
+  origin of the two names was cut.
+- **Format:** 1080 × 1920, 30 fps, about 90 s (v2: 111 s, v1: 93 s). Instagram Reels / TikTok / Shorts.
 - **Language:** Moroccan Darija in Arabic script (RTL). The user proofreads the wording.
 - **Sound:** text + music for now (no voice yet). Music synthesized here (Gnaoua feel: guembri,
   qraqeb, claps, drone), -14.5 LUFS. `livrables/script-lecture.md` gives the timed lines for recording
@@ -30,14 +34,14 @@
 | Phoenician site on Mogador island, 7th–6th c. BC (≈ 2,600 years) | Mogador island archaeology summaries |
 | Juba II set up purple-dye production there (Pliny); the islands are the Îles Purpuraires | Pliny, *Natural History*; UNESCO synthesis |
 | "Mogador": Phoenician *migdol* (small fortress) / Berber *Amegdul* / saint Sidi Mogdoul buried there | UNESCO synthesis; Britannica; Wikipedia mirrors |
-| Castelo Real built 1506 (Diogo de Azambuja), abandoned by 1510, garrison moved to Safi | Castelo Real articles |
+| Castelo Real built 1506 (Diogo de Azambuja), abandoned by 1510, garrison moved to Safi (v1–v2 only) | Castelo Real articles |
 | Sultan Sidi Mohammed ben Abdallah started the new city in 1760 (city by 1764) | encyclopedias; Schroeter |
 | He closed the southern coast to European traders; consuls of Safi, Agadir, Rabat moved to Mogador | UNESCO nomination file |
 | Layout by French engineer Théodore Cornut, European military architecture (Vauban influence) | UNESCO WHC 753 |
 | "Essaouira" = diminutive of *ṣūr* (wall): "the little rampart"; "well-designed / picture" is a folk reading (shown as «رواية أخرى») | Wikipedia etymology (via search); HandWiki |
 | Ten years after its foundation, Morocco's principal port; linked the Sahara with Europe | Schroeter; UNESCO |
 | Official name Essaouira after independence (1956; some sources 1957) | several, see search notes |
-| Medina inscribed on the World Heritage List in 2001 | UNESCO WHC 753 |
+| Medina inscribed on the World Heritage List in 2001 (v1–v2 only) | UNESCO WHC 753 |
 | Known as "the port of Timbuktu" (v1 teaser only, dropped in v2) | UNESCO nomination file |
 | 19 Nov 2026, opening of the first «Mogador Essaouira Conversations»: royal adviser André Azoulay (born in Essaouira, 1941; founding president of the Essaouira-Mogador Association, 1992) calls for "recovering" the name Mogador | Hespress; Le Matin (lematin.ma/nation/…/376751); Alyaoum24 FR (66735); Zanqa20 (rue20.com/1046791) |
 | He says it is not simple and not about changing the name in official documents but about restoring a history; cites 12th–13th-century maps; calls the name Moroccan, not colonial | Akhbarona (436192); Zanqa20; Alyaoum24 FR |

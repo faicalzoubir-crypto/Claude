@@ -68,8 +68,8 @@
       M.draw(tl, "#s6-ax2", at(1, 2), 1.1);
       tl.to("#s6-ruler", { opacity: 0, duration: 0.3 }, at(1, 2) + 1.0);
       // straight streets, then the walls with their bastions
-      M.draw(tl, ".s6-grid", at(2, 0), 1.4, "power1.inOut");
-      M.draw(tl, ".s6-wall", at(2, 2), 1.6);
+      M.draw(tl, ".s6-grid", at(1, 0) + 0.2, 1.0, "power1.inOut");
+      M.draw(tl, ".s6-wall", at(0, 3) + 0.2, 1.3);
       T.fadeIn(tl, ID, "#s6-root");
       T.animate(tl, ID);
       window.__timelines[ID] = tl;

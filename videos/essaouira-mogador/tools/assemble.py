@@ -26,7 +26,7 @@ LEAD = 0.55         # scene start -> first word
 WORD_STEP = 0.085   # word-by-word reveal step
 GROUP_GAP = 0.45    # old group out -> new group in
 TAIL = 0.35         # last line hold -> scene end (before the cross-fade)
-CTA_HOLD = 3.0
+CTA_HOLD = 2.5
 
 TOKEN = re.compile(r"\[\[(.+?)\]\]|«(.+?)»|(\S+)")
 

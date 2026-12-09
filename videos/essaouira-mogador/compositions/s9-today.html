@@ -46,9 +46,7 @@
       // camera: a slow push on the town, then over to the island (group 2)
       tl.fromTo("#s9-cam", { scale: 1, x: 0, y: 0, transformOrigin: "50% 60%" }, { scale: 1.04, duration: a2(0, 0) - 0.2, ease: "none" }, 0);
       tl.to("#s9-cam", { scale: 1.32, x: -150, y: -40, duration: 1.6, ease: "power2.inOut" }, a2(0, 0) - 0.2);
-      M.pop(tl, "#s9-badge", a1(2, 4));
       tl.to("#s9-ttl", { opacity: 0, filter: "blur(8px)", duration: 0.3 }, a2(0, 0) - 0.42);
-      tl.to("#s9-badge", { opacity: 0, duration: 0.3 }, a2(0, 0) - 0.3);
       M.pop(tl, "#s9-ilabel", a2(1, 2));
       T.fadeIn(tl, ID, "#s9-root");
       T.animate(tl, ID, { keepTitle: false });
