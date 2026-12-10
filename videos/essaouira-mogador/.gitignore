@@ -1,8 +1,6 @@
 # render work and snapshots (regenerated)
 renders/
 .hyperframes/
-# intermediate music file (tools/bed.sh keeps only bed.m4a)
-assets/music/bed.wav
 # render work folder (the renderer writes it next to the output)
 livrables/work-*/
 livrables/.*.hf-transaction-*/

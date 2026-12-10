@@ -1,7 +1,7 @@
 {
   "title": "واش ترجع الصويرة موكادور؟",
   "channel": "حكاية مدينة",
-  "note": "Darija, text + music (no voice yet). Each line: text; «…» marks a highlighted word (amber), [[…]] an amber pill. Lines in one group stack; a new group replaces the text block. title = big number/word above the lines for the whole scene.",
+  "note": "Darija, text + sound effects only (the user adds music and voice). Each line: text; «…» marks a highlighted word (amber), [[…]] an amber pill. Lines in one group stack; a new group replaces the text block. title = big number/word above the lines for the whole scene.",
   "chapters": [
     "السؤال",
     "الصويرة",
@@ -27,6 +27,17 @@
         [
           "شنو هي [[هاد المدينة؟]]"
         ]
+      ],
+      "sfx": [
+        {
+          "k": "thud",
+          "at": [
+            0,
+            1,
+            3
+          ],
+          "dt": 0.02
+        }
       ]
     },
     {
@@ -39,6 +50,28 @@
           "اللي كانت سميتها [[موكادور]]",
           "ولكن علاش «جوج» سميات؟"
         ]
+      ],
+      "whoosh": false,
+      "sfx": [
+        {
+          "k": "riser",
+          "at": [
+            0,
+            0,
+            1
+          ],
+          "dt": 0,
+          "align": "end"
+        },
+        {
+          "k": "hit",
+          "at": [
+            0,
+            0,
+            1
+          ],
+          "dt": 0
+        }
       ]
     },
     {
@@ -157,6 +190,26 @@
           "والرافضين كيقولو: «الصويرة» هي هوية المدينة",
           "وحتى دابا [[ما كاين حتى قرار]]"
         ]
+      ],
+      "sfx": [
+        {
+          "k": "flap",
+          "at": [
+            0,
+            0,
+            2
+          ],
+          "dt": 0
+        },
+        {
+          "k": "flap",
+          "at": [
+            1,
+            0,
+            2
+          ],
+          "dt": 0
+        }
       ]
     },
     {
@@ -170,7 +223,37 @@
           "واش «متافق» ولا لا؟",
           "كتب لينا فالتعليقات"
         ]
+      ],
+      "sfx": [
+        {
+          "k": "hit",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "dt": 0
+        },
+        {
+          "k": "tick",
+          "at": [
+            0,
+            2,
+            1
+          ],
+          "dt": 0
+        },
+        {
+          "k": "tick",
+          "at": [
+            0,
+            2,
+            3
+          ],
+          "dt": 0
+        }
       ]
     }
-  ]
+  ],
+  "sfx_note": "Per-scene sound cues on top of the defaults (whoosh at each scene change, tick on each pill): {k: sound name in assets/sfx, at: [group, line, unit] of the word it lands on, dt: offset in s, align: 'end' to end the sound on that word}. whoosh: false drops the scene-change whoosh."
 }

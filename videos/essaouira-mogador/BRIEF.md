@@ -17,9 +17,13 @@
   origin of the two names was cut.
 - **Format:** 1080 × 1920, 30 fps, about 90 s (v2: 111 s, v1: 93 s). Instagram Reels / TikTok / Shorts.
 - **Language:** Moroccan Darija in Arabic script (RTL). The user proofreads the wording.
-- **Sound:** text + music for now (no voice yet). Music synthesized here (Gnaoua feel: guembri,
-  qraqeb, claps, drone), -14.5 LUFS. `livrables/script-lecture.md` gives the timed lines for recording
-  a voice later; the timings come from reading time (tools/assemble.py).
+- **Sound (v4, user 2026-12-10):** no music: the user adds the music and their own voice in their edit. The
+  film carries sound effects only, redone to sound professional rather than "kids' TV" (the v1–v3 bubbly
+  pop on the pills is gone): soft air whooshes on scene changes (3 variants), a short dry tick on pills, a
+  riser into a low hit on the Essaouira reveal, a low hit on «ونتا؟», a soft thud for the map pin, a
+  mechanical clack for the name sign. Synthesized by tools/sfx.py, peaks -7 to -17 dBFS so voice and
+  music sit on top. `livrables/script-lecture.md` gives the timed lines for recording the voice; the
+  timings come from reading time (tools/assemble.py).
 - **Look:** brand/BRAND.md for all text and chrome (text #E8EEEC, amber #F4A62A highlights and pills with
   #0D1316 text, dark #0D1316 top of every sky, brand grid on the map/blueprint/name/end cards). The
   illustrated scenes keep real colours (blue boats, white-and-blue medina, ochre ramparts): the user

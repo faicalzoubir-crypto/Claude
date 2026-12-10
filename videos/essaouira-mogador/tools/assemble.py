@@ -15,6 +15,7 @@ line_times() with the recorded phrase times and keep the rest.
 import json
 import re
 import unicodedata
+import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,7 +70,7 @@ def round3(x):
 scenes_out = {}
 order = []
 t = 0.0
-sfx = []
+pills = []
 for i, sc in enumerate(S["scenes"]):
     start = t if i == 0 else t - XF
     local = LEAD + (0.0 if i == 0 else XF * 0.4)
@@ -88,7 +89,7 @@ for i, sc in enumerate(S["scenes"]):
                 u = dict(u, t=round3(local))
                 ws.append(u)
                 if u["k"] == "pill":
-                    sfx.append(("pop", start + local))
+                    pills.append((sc["id"], start + local))
                 local += WORD_STEP * (1.6 if u["k"] == "pill" else 1)
             lstart = ws[0]["t"]
             local = lstart + hold_for(units)
@@ -104,8 +105,6 @@ for i, sc in enumerate(S["scenes"]):
         "groups": groups,
     }
     order.append(sc["id"])
-    if i > 0:
-        sfx.append(("whoosh", start))
     t = start + dur
 
 TOTAL = round3(t)
@@ -141,17 +140,41 @@ for i, sid in enumerate(order):
         f'data-track-index="{1 + i % 2}" data-track-kind="graphics" style="z-index: {i + 1}"></div>'
     )
 
-audio = [
-    f'      <audio id="music" class="clip" src="assets/music/bed.m4a" data-start="0" '
-    f'data-duration="{TOTAL}" data-volume="1" data-track-index="11"></audio>'
-]
-SFX = {"whoosh": ("assets/sfx/whoosh.wav", 0.7, 0.35), "pop": ("assets/sfx/pop.wav", 0.25, 0.45)}
-for k, (kind, at) in enumerate(sorted(sfx, key=lambda x: x[1])):
-    src, d, vol = SFX[kind]
-    at = max(0.0, at - (0.15 if kind == "whoosh" else 0.0))
+# ---------------------------------------------------------------- sound effects (no music: added by the user)
+def wav_len(name):
+    with wave.open(str(ROOT / f"assets/sfx/{name}.wav")) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def unit_time(sid, ref):
+    g, l, u = ref
+    sc = scenes_out[sid]
+    return sc["start"] + sc["groups"][g]["lines"][l]["units"][u]["t"]
+
+
+sfx = []
+cue_times = {}
+for i, src in enumerate(S["scenes"]):
+    sid = src["id"]
+    if i > 0 and src.get("whoosh", True):
+        sfx.append((f"whoosh{1 + i % 3}", scenes_out[sid]["start"] - 0.25))
+    for c in src.get("sfx", []):
+        word = unit_time(sid, c["at"])
+        cue_times.setdefault(sid, set()).add(round3(word))
+        at = word + c.get("dt", 0)
+        if c.get("align") == "end":
+            at -= wav_len(c["k"])
+        sfx.append((c["k"], at))
+# a tick on every pill, unless a scene cue already lands on that word
+sfx += [("tick", at) for sid, at in pills if round3(at) not in cue_times.get(sid, set())]
+
+audio = []
+for k, (name, at) in enumerate(sorted(sfx, key=lambda x: x[1])):
+    at = max(0.0, at)
+    d = min(wav_len(name), TOTAL - at)
     audio.append(
-        f'      <audio id="sfx-{k:02d}-{kind}" class="clip" src="{src}" data-start="{round3(at)}" '
-        f'data-duration="{d}" data-volume="{vol}" data-track-index="{20 + k % 2}"></audio>'
+        f'      <audio id="sfx-{k:02d}-{name}" class="clip" src="assets/sfx/{name}.wav" data-start="{round3(at)}" '
+        f'data-duration="{round3(d)}" data-volume="1" data-track-index="{20 + k % 3}"></audio>'
     )
 
 INDEX = f"""<!doctype html>
